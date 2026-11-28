@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars. Only ami_id has no default.
+#   ../../platform/scripts/latest-ami.sh prints Canonical's current Ubuntu 24.04 AMI in the Region.
+ami_id = "ami-REPLACE-ME" # the tested AMI id goes here after the first AWS run
+
+# instance_type       = "m7i-flex.xlarge"
+# tap_slots           = 4
+# max_concurrent_jobs = 2
+# repos               = ["<your GitHub user>/fc-agents-sample"]
+# matrix_invites = {
+#   "<your GitHub user>/fc-agents-sample" = ["@you:platform.internal"]
+# }

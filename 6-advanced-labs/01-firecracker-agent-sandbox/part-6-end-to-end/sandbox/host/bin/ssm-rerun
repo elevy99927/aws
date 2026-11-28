@@ -1,0 +1,12 @@
+#!/bin/bash
+# Run by SSM Run Command (document <deployment>-rerun, operators only), as root. The run id arrives only as the environment
+# variable SSM_runId (interpolationType ENV_VAR). It's checked again here, then handed to the supervisor as the
+# unprivileged sandbox user. An SSM Agent older than 3.3.2746.0 ignores ENV_VAR and substitutes text instead;
+# then SSM_runId is missing, and this wrapper refuses (bootstrap also refuses to start on such an agent).
+set -euo pipefail
+id=${SSM_runId:-}
+if [[ ! $id =~ ^[0-9A-HJKMNP-TV-Z]{26}$ ]]; then
+  echo "ssm-rerun: no valid run id in SSM_runId" >&2
+  exit 2
+fi
+exec runuser -u sandbox -- /opt/sandbox/bin/sandboxctl rerun "$id"

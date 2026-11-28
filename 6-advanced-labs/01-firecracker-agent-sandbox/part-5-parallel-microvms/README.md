@@ -10,7 +10,7 @@
 
 ## The problem, and the solution
 
-While testing Part 4, two pull requests were open at once. Their jobs overlapped, and the second one only got `error: host busy, push again`. It was never scanned: the Lambda acts only on a **new** pull request, so a push doesn't start a scan.
+While testing Part 4, two pull requests were open at once. Their jobs overlapped, and the second one only got `error: host busy, this commit was not scanned`. It was never scanned: the Lambda acts only on a **new** pull request, so a push doesn't start a scan.
 
 ![Part 4: the second pull request's status, host busy](images/part-5-01-host-busy.jpg)
 
@@ -36,7 +36,7 @@ The solution in this part:
 | Every guest at `172.16.0.2` | Slot N: host `172.16.0.(4N+1)`, guest `172.16.0.(4N+2)` | Two guests can't share an address |
 | Firewall rules for `tap0` | Rules for `tap+` (every TAP), plus a drop between guests | The metadata drop must cover every guest, and one guest must not reach another |
 | One global lock; a second job refused | One lock per TAP, at most two jobs | Two jobs at once |
-| `error: host busy, push again` | Removed | A push never started a scan; a third job just stops (a queue comes much later) |
+| `error: host busy, this commit was not scanned` | Removed | A push never started a scan; a third job just stops (a queue comes much later) |
 | The roadmap: 5 parts, Part 5 "the full system" | 8 parts | The lab grew; AI agents come after this part |
 
 Unchanged: the Lambda, the SSM document, IAM, S3, the base image, and the Part 2-3 scripts.

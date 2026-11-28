@@ -1,0 +1,14 @@
+[Unit]
+Description=Sandbox bootstrap (Agents Sandbox, Part 6)
+Wants=network-online.target
+After=network-online.target cloud-final.service snap.amazon-ssm-agent.amazon-ssm-agent.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sandbox/bootstrap/bootstrap.sh
+StandardOutput=append:/var/log/sandbox-bootstrap.log
+StandardError=append:/var/log/sandbox-bootstrap.log
+TimeoutStartSec=45min
+
+[Install]
+WantedBy=multi-user.target

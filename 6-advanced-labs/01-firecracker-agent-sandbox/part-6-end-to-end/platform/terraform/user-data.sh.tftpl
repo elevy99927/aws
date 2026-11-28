@@ -1,0 +1,37 @@
+#!/bin/bash
+# Stage 0 of the platform host, run once by cloud-init as root. It fetches the bundle Terraform uploaded, checks
+# its hash, unpacks it into /opt/platform (root-owned), writes /etc/platform.env and starts
+# platform-bootstrap.service, which runs at every boot from then on. Nothing secret is in this file.
+set -euo pipefail
+exec >> /var/log/platform-stage0.log 2>&1
+echo "stage 0: $(date -u +%FT%TZ)"
+
+snap install aws-cli --classic
+B=/root/platform-bundle.zip
+for i in $(seq 1 30); do # the role's permissions can take a few seconds to settle after the instance starts
+  aws s3 cp --only-show-errors --region '${region}' 's3://${bucket}/${key}' "$B" && break
+  echo "bundle not readable yet ($i)"; sleep 10
+done
+echo '${sha256}  /root/platform-bundle.zip' | sha256sum -c -
+
+rm -rf /opt/platform && mkdir -p /opt/platform
+python3 -m zipfile -e "$B" /opt/platform
+chown -R root:root /opt/platform
+chmod -R u=rwX,go=rX /opt/platform
+find /opt/platform -name '*.sh' -exec chmod 0755 {} +
+
+cat > /etc/platform.env <<'ENV'
+DEPLOYMENT=${deployment}
+AWS_REGION=${region}
+BEDROCK_REGION=${bedrock_region}
+PRIVATE_IP=${private_ip}
+PLATFORM_HOSTNAME=${hostname}
+DATA_VOLUME_ID=${data_volume_id}
+BUNDLE_SHA256=${sha256}
+ENV
+chmod 0644 /etc/platform.env
+
+install -m 0644 /opt/platform/systemd/platform-bootstrap.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now platform-bootstrap.service
+echo "stage 0 done"

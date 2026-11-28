@@ -1,0 +1,7 @@
+#!/bin/bash
+# The supervisor's command line, run as the sandbox user. Milestone 5 replaces this stub with the Python package.
+#   sandboxctl wake <run id>     look at the ledger now (the run is already there)
+#   sandboxctl rerun <run id>    make a new run for the same commit
+set -euo pipefail
+echo "sandboxctl $*: the supervisor isn't built yet (milestone 5)" >&2
+exit 3

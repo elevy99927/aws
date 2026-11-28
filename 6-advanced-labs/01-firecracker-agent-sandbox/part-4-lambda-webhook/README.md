@@ -30,7 +30,7 @@
 | Credentials | The **host** gets a role (SSM core, S3 put on one bucket, read the GitHub token, and an explicit **deny** on the webhook secret: the SSM core policy can read every parameter). The **guest** gets nothing, and still can't reach the metadata address (Part 3's `host-net.sh` rule and the hop limit of 1) |
 | Results | `s3://<bucket>/<owner>/<repo>/pr-<n>/<sha>/`: the three reports, `summary.json` and the agents' log `compose.log`, one prefix per commit |
 | The status | Context `fc-agents/scan` on the head commit: clean → success, findings → failure, failed → error. Details links to the S3 prefix |
-| Two PRs at once | Still **one job at a time** (Part 3's lock). A second commit gets `error: host busy, push again`; a redelivery of the commit already running is left alone. A queue (SQS and a host daemon) is the upgrade; it's noted, not built |
+| Two PRs at once | Still **one job at a time** (Part 3's lock). A second commit gets `error: host busy, this commit was not scanned`; a redelivery of the commit already running is left alone. A queue (SQS and a host daemon) is the upgrade; it's noted, not built |
 
 ## What changed from Part 3, and why
 
@@ -40,7 +40,7 @@ Part 3 described how Part 4 would work. Building it, three things came out diffe
 |---|---|---|
 | "Part 4's **Lambda reads** `summary.json`" | The **host** reads it, in `pr-job.sh`, and posts the status | GitHub waits at most 10 seconds for an answer, and a scan takes minutes. So the Lambda hands the job over and answers at once; when `summary.json` exists, the Lambda has already finished. Making a Lambda read the file would take a second trigger (an S3 upload event) and a second function holding the GitHub token. The host already has the file, so the token stays in one place |
 | A Lambda runs `run-job.sh` on the host **over SSH** | The Lambda sends one **SSM Run Command** | SSH from Lambda needs port 22 open to Lambda and an SSH key the function can use. Run Command needs neither: the agent on the host calls out to AWS, no new inbound rule, access is an IAM permission on one instance and one document, and every run is logged |
-| Two jobs at once, "with a **queue** in front, is Part 4's problem" | Still **one job at a time**; a second commit gets `error: host busy, push again` | A queue needs a daemon on the host that pulls jobs, and parallel jobs need a TAP, an address and NAT rules per job. That's a part of its own. This part builds the trigger path; the queue is noted, not built |
+| Two jobs at once, "with a **queue** in front, is Part 4's problem" | Still **one job at a time**; a second commit gets `error: host busy, this commit was not scanned` | A queue needs a daemon on the host that pulls jobs, and parallel jobs need a TAP, an address and NAT rules per job. That's a part of its own. This part builds the trigger path; the queue is noted, not built |
 
 And one change from the course plan ([chapters-plan.md](../chapters-plan.md)): it called `run-job.sh <url> <sha> <pr>`. Part 3's `run-job.sh` takes `<git-url> [ref]`, and it stays that way: a new wrapper, `pr-job.sh`, adds the pull request around it, so Part 3's script and video stay true.
 
@@ -123,7 +123,7 @@ The credentials come from the instance metadata, rotate on their own, and are ne
 
 1. Checks its four arguments again (they came from the internet).
 2. Reads the token from Parameter Store, into a variable, for the length of the script.
-3. If a job is already running: the same commit → does nothing (a redelivery); another commit → `error: host busy, push again`.
+3. If a job is already running: the same commit → does nothing (a redelivery); another commit → `error: host busy, this commit was not scanned`.
 4. Posts `pending`, runs `./run-job.sh <url> <sha>`, and takes **its own** job id from `run-job.sh`'s `[job <id>]` lines.
 5. Uploads the three reports, `summary.json` and `compose.log` to `s3://$BUCKET/<owner>/<repo>/pr-<n>/<sha>/` (the layout is in [B1](#b1-the-bucket)).
 6. Posts the final status from the verdict on the commit, and the same verdict as a comment on the pull request, with the link to the reports (no comment for pull request 0). A failed post is a warning: an expired token doesn't stop the scan or the upload.
@@ -475,7 +475,7 @@ Three results, three meanings: **202** = SSM accepted the request; **Success** =
 | `202`, but the command stays **Pending** | The host is stopped, or the agent has no role yet ([A2](#a2-the-host-in-systems-manager)–[A3](#a3-the-hosts-role)) |
 | SSM **Failed**, "usage: pr-job.sh …" | The SSM Agent is older than 3.3.2746.0 and left the variables empty ([A2](#a2-the-host-in-systems-manager)) |
 | SSM **Success**, but no status on GitHub | The token: expired, wrong repository, or no "Commit statuses" permission (`warning: status … not posted` in the Output) |
-| `error: host busy, push again` | A job was already running; push again when it's done |
+| `error: host busy, this commit was not scanned` | A job was already running. A push doesn't start a scan, so when the host is free, run `fc-run-pr-job` from Run Command with this commit's values, or open a new pull request |
 
 ## What this does, and what it doesn't
 
@@ -722,7 +722,7 @@ Run the last line again until the status is `Success`: `send-command` returns at
 
 1. Checks its four arguments again (they came from the internet).
 2. Reads the token from Parameter Store, into a variable, for the length of the script.
-3. If a job is already running: the same commit → does nothing (a redelivery); another commit → `error: host busy, push again`.
+3. If a job is already running: the same commit → does nothing (a redelivery); another commit → `error: host busy, this commit was not scanned`.
 4. Posts `pending`, runs `./run-job.sh <url> <sha>`, and takes **its own** job id from `run-job.sh`'s `[job <id>]` lines.
 5. Uploads the three reports, `summary.json` and `compose.log` to `s3://$BUCKET/<owner>/<repo>/pr-<n>/<sha>/` (the layout is in [B1](#b1-the-bucket)).
 6. Posts the final status from the verdict on the commit, and the same verdict as a comment on the pull request, with the link to the reports (no comment for pull request 0). A failed post is a warning: an expired token doesn't stop the scan or the upload.

@@ -1,0 +1,15 @@
+schemaVersion: "2.2"
+description: Wake the sandbox supervisor for one run. The run id reaches the wrapper as an environment variable (SSM_runId), never as text the shell parses. The wrapper refuses to run without it.
+parameters:
+  runId:
+    type: String
+    description: The run id in the ledger (a ULID)
+    allowedPattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+    interpolationType: ENV_VAR
+mainSteps:
+  - action: aws:runShellScript
+    name: wake
+    inputs:
+      timeoutSeconds: 60
+      runCommand:
+        - /opt/sandbox/bin/ssm-wake

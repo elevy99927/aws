@@ -1,0 +1,33 @@
+#!/bin/bash
+# Stage 0 of the sandbox host, run once by cloud-init as root. It fetches the bundle Terraform uploaded, checks
+# its hash, unpacks it into /opt/sandbox (root-owned), writes /etc/sandbox/config.json and starts
+# sandbox-bootstrap.service, which runs at every boot from then on. Nothing secret is in this file.
+set -euo pipefail
+exec >> /var/log/sandbox-stage0.log 2>&1
+echo "stage 0: $(date -u +%FT%TZ)"
+
+snap install aws-cli --classic
+B=/root/sandbox-bundle.zip
+for i in $(seq 1 30); do # the role's permissions can take a few seconds to settle after the instance starts
+  aws s3 cp --only-show-errors --region '${region}' 's3://${bucket}/${key}' "$B" && break
+  echo "bundle not readable yet ($i)"; sleep 10
+done
+echo '${sha256}  /root/sandbox-bundle.zip' | sha256sum -c -
+
+rm -rf /opt/sandbox && mkdir -p /opt/sandbox /etc/sandbox
+python3 -m zipfile -e "$B" /opt/sandbox
+chown -R root:root /opt/sandbox
+chmod -R u=rwX,go=rX /opt/sandbox
+find /opt/sandbox -name '*.sh' -exec chmod 0755 {} +
+chmod 0755 /opt/sandbox/bin/*
+
+cat > /etc/sandbox/config.json <<'CONFIG'
+${config}
+CONFIG
+echo 'BUNDLE_SHA256=${sha256}' > /etc/sandbox/bundle.env
+chmod 0644 /etc/sandbox/config.json /etc/sandbox/bundle.env
+
+install -m 0644 /opt/sandbox/systemd/sandbox-bootstrap.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now sandbox-bootstrap.service
+echo "stage 0 done"
