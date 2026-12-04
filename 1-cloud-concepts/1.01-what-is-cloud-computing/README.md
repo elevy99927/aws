@@ -25,7 +25,7 @@ Each part has its own page.
 
 ---
 
-[⬅ Previous: Getting Started: AWS Console & AWS CLI](../00-getting-started/README.md) | [🏠 Home](../README.md) | [Next: 1.02 Cloud Models ➡](../1.02-cloud-models/README.md)
+[⬅ Previous: Getting Started: AWS Console & AWS CLI](../../00-getting-started/README.md) | [🏠 Home](../../README.md) | [Next: 1.02 Cloud Models ➡](../1.02-cloud-models/README.md)
 
 ---
 ## Contact

@@ -11,7 +11,7 @@
 
 ---
 
-[⬅ Previous: 1.03 Shared Responsibility Model](../1.03-shared-responsibility-model/README.md) | [🏠 Home](../README.md) | [Next: 2.02 Identity and Access Management (AWS IAM) ➡](../2.02-iam/README.md)
+[⬅ Previous: 1.03 Shared Responsibility Model](../1-cloud-concepts/1.03-shared-responsibility-model/README.md) | [🏠 Home](../README.md) | [Next: 2.02 Identity and Access Management (AWS IAM) ➡](../2.02-iam/README.md)
 
 ---
 ## Contact

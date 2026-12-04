@@ -11,7 +11,7 @@
 
 ---
 
-[⬅ Previous: 1.02 Cloud Models](../1.02-cloud-models/README.md) | [🏠 Home](../README.md) | [Next: 2.01 AWS Global Infrastructure ➡](../2.01-global-infrastructure/README.md)
+[⬅ Previous: 1.02 Cloud Models](../1.02-cloud-models/README.md) | [🏠 Home](../../README.md) | [Next: 2.01 AWS Global Infrastructure ➡](../../2.01-global-infrastructure/README.md)
 
 ---
 ## Contact

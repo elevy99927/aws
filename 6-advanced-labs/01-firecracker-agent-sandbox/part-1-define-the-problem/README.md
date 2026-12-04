@@ -2,7 +2,7 @@
 
 *Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 1 of 5. A talk, no terminal: the problem, two options, why Firecracker, the plan and the roadmap.
 
-[![Part 1: Define the problem](https://img.youtube.com/vi/MAbErIOhTNA/0.jpg)](https://youtu.be/MAbErIOhTNA)
+<!-- video: add the embed when Part 1 is uploaded again (the earlier upload was removed from the channel) -->
 
 **Before you start:** the earlier Firecracker lab, [Run Your Own MicroVM](../../../3.01-ec2/firecracker-lab-walkthrough.md) ([video](https://youtu.be/65BVRBkMyGU)). The host from that lab (`m7i-flex.large` with nested virtualization, Ubuntu 24.04, Firecracker v1.17.0) is the host for this whole lab.
 
@@ -55,7 +55,8 @@ Two limits, said up front:
 | 2 | [`part-2-ubuntu-microvm`](../part-2-ubuntu-microvm/) | An Ubuntu guest on the Firecracker host, Docker inside it. Step by step, or with Terraform |
 | 3 | [`part-3-three-agents`](../part-3-three-agents/) | Three agents: a git URL in, JSON results out |
 | 4 | [`part-4-lambda-webhook`](../part-4-lambda-webhook/) | The Lambda and the webhook: a pull request starts a job on its own |
-| 5 | [`part-5-full-system`](../part-5-full-system/) | Everything together: Terraform, an AI reviewer, Matrix rooms |
+| 5 | [`part-5-parallel-microvms`](../part-5-parallel-microvms/) | Two microVMs in parallel: two pull requests, two scans at the same time on one host |
+| 6 | [`part-6-end-to-end`](../part-6-end-to-end/) | End to end, in Terraform (work in progress). The AI reviewer and the Matrix rooms come after it |
 
 The full plan, with the decisions and risks: [chapters-plan.md](../chapters-plan.md).
 

@@ -15,7 +15,7 @@ There are four ways to work with AWS. They all reach the same services through t
 
 With infrastructure as code you don't create resources one by one, so you can build the same environment the same way every time, with the change history in Git.
 
-They work together. You can run CloudFormation from the CLI, for example. The hands-on chapters of this course use all four. [Getting Started](../00-getting-started/README.md) sets up the Console and the CLI.
+They work together. You can run CloudFormation from the CLI, for example. The hands-on chapters of this course use all four. [Getting Started](../../00-getting-started/README.md) sets up the Console and the CLI.
 
 ## Check yourself
 
