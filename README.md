@@ -32,9 +32,9 @@ Do every lab in your own AWS account. The examples use **`us-east-1`**, S3 bucke
 | Module | # | Chapter |
 |--------|---|---------|
 | 0 – Prerequisites | 00 | [Getting Started: AWS Console & AWS CLI](00-getting-started/README.md) |
-| 1 – Cloud Concepts | 1.01 | [What is Cloud Computing?](1.01-what-is-cloud-computing/README.md) |
-|  | 1.02 | [Cloud Models](1.02-cloud-models/README.md) |
-|  | 1.03 | [Shared Responsibility Model](1.03-shared-responsibility-model/README.md) |
+| 1 – Cloud Concepts | 1.01 | [What is Cloud Computing?](1-cloud-concepts/1.01-what-is-cloud-computing/README.md) |
+|  | 1.02 | [Cloud Models](1-cloud-concepts/1.02-cloud-models/README.md) |
+|  | 1.03 | [Shared Responsibility Model](1-cloud-concepts/1.03-shared-responsibility-model/README.md) |
 | 2 – Foundations: Identity & Network | 2.01 | [AWS Global Infrastructure](2.01-global-infrastructure/README.md) |
 |  | 2.02 | [Identity and Access Management (AWS IAM)](2.02-iam/README.md) |
 |  | 2.03 | [Secrets Management](2.03-secrets-management/README.md) |

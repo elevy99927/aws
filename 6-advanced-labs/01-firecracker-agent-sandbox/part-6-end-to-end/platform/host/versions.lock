@@ -1,0 +1,11 @@
+# Every image and download the platform host uses, pinned. Bootstrap reads versions only from this file.
+# Found on 2026-11-28; re-checked in milestone 1 before the first real boot.
+
+# LiteLLM v1.108.20 (LTS). The signature is checked with cosign at bootstrap: in October 2026 a malicious release
+# was published from LiteLLM's pipeline and moving tags were repointed, so a digest alone isn't enough.
+LITELLM_IMAGE=ghcr.io/berriai/litellm@sha256:4adb70dded95fd0d67c836fe8dbaef80544ee1316614e93fcbf499532af02a6a
+LITELLM_COSIGN_IDENTITY=https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main
+LITELLM_COSIGN_ISSUER=https://token.actions.githubusercontent.com
+
+# Still to pin in milestone 2 (by digest): PostgreSQL 16, Synapse v1.166.0, Element Web, nginx, cosign,
+# Docker Engine and Compose (apt versions from Docker's repository).

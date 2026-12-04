@@ -1,0 +1,15 @@
+[Unit]
+Description=Platform bootstrap (Agents Sandbox, Part 6)
+Wants=network-online.target
+After=network-online.target cloud-final.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/platform.env
+ExecStart=/opt/platform/bootstrap/bootstrap.sh
+StandardOutput=append:/var/log/platform-bootstrap.log
+StandardError=append:/var/log/platform-bootstrap.log
+TimeoutStartSec=45min
+
+[Install]
+WantedBy=multi-user.target

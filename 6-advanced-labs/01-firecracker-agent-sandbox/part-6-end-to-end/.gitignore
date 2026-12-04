@@ -1,0 +1,5 @@
+# The provider lock files are committed, so every machine gets the same provider builds (the repo ignores
+# .terraform* elsewhere). The bundles Terraform builds are not.
+!.terraform.lock.hcl
+.build/
+*.auto.tfvars

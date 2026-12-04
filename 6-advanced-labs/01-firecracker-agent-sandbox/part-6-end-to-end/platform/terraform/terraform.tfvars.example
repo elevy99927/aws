@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars. Only ami_id has no default.
+#   ../scripts/latest-ami.sh prints Canonical's current Ubuntu 24.04 AMI in the Region.
+ami_id = "ami-REPLACE-ME" # the tested AMI id goes here after the first AWS run
+
+# region        = "us-east-1"
+# instance_type = "t3.large"
+# models = {
+#   "review-model"  = "us.anthropic.claude-haiku-5-5"
+#   "summary-model" = "us.anthropic.claude-haiku-5-5"
+# }

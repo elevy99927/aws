@@ -1,0 +1,15 @@
+schemaVersion: "2.2"
+description: Run the review again for the commit of one earlier run, as a new run. For an operator only; the webhook Lambda can't send it. The SSM command id is the request's key, so sending the same command twice makes one run.
+parameters:
+  runId:
+    type: String
+    description: The earlier run's id in the ledger (a ULID)
+    allowedPattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+    interpolationType: ENV_VAR
+mainSteps:
+  - action: aws:runShellScript
+    name: rerun
+    inputs:
+      timeoutSeconds: 60
+      runCommand:
+        - /opt/sandbox/bin/ssm-rerun

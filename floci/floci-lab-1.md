@@ -40,7 +40,7 @@ The state stays in the lab folder (`terraform.tfstate`): no backend in this lab.
 Before you start, please complete the following
 - The [Terraform tutorial](../5-terraform/5.02-terraform-basic-commands/README.md).
 - Docker is running and `docker ps` works.
-- The AWS CLI (v2) and Terraform are installed, as in [Getting Started](../00-getting-started/README.md) and [5.01](../5.01-install-terraform/README.md).
+- The AWS CLI (v2) and Terraform are installed, as in [Getting Started](../00-getting-started/README.md) and [5.01](../5-terraform/5.01-install-terraform/README.md).
 
 > 💰 **Cost:** nothing. No AWS account is used in this lab.
 

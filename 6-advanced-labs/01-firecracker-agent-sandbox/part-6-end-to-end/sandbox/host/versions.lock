@@ -1,0 +1,15 @@
+# Every download the sandbox host and its guests use, pinned. Bootstrap reads versions only from this file.
+# From Parts 2 to 5, and the research of 2026-11-28; re-checked in milestone 1.
+
+FIRECRACKER_VERSION=v1.17.0           # with the jailer; checked against the release's .sha256.txt
+GUEST_KERNEL=firecracker-ci/20261023-dd7c24b0d165-0/x86_64/vmlinux-6.18.54   # has CONFIG_IP_PNP (ip= boot argument)
+UBUNTU_GUEST=noble minimal cloud image # checked against Canonical's SHA256SUMS
+
+# The review guest's five tools (Compose services inside the guest).
+TRIVY_IMAGE=aquasec/trivy:0.76.2
+SEMGREP_IMAGE=semgrep/semgrep:1.185.0
+GITLEAKS_IMAGE=zricethezav/gitleaks:v8.30.1
+PR_AGENT_IMAGE=pragent/pr-agent@sha256:8978ae8f025883159ccc6f5bec51e6553347c77d14dbc5ca4bf3bb4a8726eb43   # 0.50.0
+OPENCODE_IMAGE=ghcr.io/anomalyco/opencode@sha256:04c029de93349712b64cc7da6c8400b9ab3e03ca068b98cfe0df11688ba51a30  # 2.4.2
+
+# Still to pin in milestone 4: the three scanner images by digest, nginx and tinyproxy (apt versions).

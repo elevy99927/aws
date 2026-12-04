@@ -20,7 +20,7 @@
 
 **AWS Lambda** runs your code **without servers that you manage**. You upload a function, and Lambda runs it **when an event happens**: an HTTP request, a file uploaded to S3, a message in a queue, a schedule.
 
-- **No servers to manage:** no OS, no patching, no capacity planning. AWS runs the infrastructure. In the [shared responsibility model](../1.03-shared-responsibility-model/README.md), you are responsible only for **your code, its configuration and its permissions**.
+- **No servers to manage:** no OS, no patching, no capacity planning. AWS runs the infrastructure. In the [shared responsibility model](../1-cloud-concepts/1.03-shared-responsibility-model/README.md), you are responsible only for **your code, its configuration and its permissions**.
 - **Event-driven:** functions run only in response to events, and stop when the work is done.
 - **Automatic scaling:** from zero to thousands of parallel executions, with no configuration.
 - **Pay per use:** you pay per request and per millisecond of run time. When nothing runs, you pay **nothing**.

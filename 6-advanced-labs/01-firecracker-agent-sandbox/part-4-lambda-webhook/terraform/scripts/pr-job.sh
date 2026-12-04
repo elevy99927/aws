@@ -42,7 +42,7 @@ comment() {
 mkdir -p jobs
 if ! flock -n jobs/.lock true; then
   pgrep -f "run-job.sh .* $SHA" >/dev/null && { echo "this commit is already being scanned"; exit 0; }
-  status error "host busy, push again"; exit 1
+  status error "host busy, this commit was not scanned"; exit 1
 fi
 
 status pending "scanning ${SHA:0:7}"
