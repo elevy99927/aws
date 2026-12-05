@@ -2,7 +2,7 @@
 
 *1.03 Shared Responsibility Model*, Part 2 of 2. [⬅ Part 1](PART1.md) | [Chapter overview](README.md)
 
-[Part 1](PART1.md) drew the line: AWS is responsible for security of the cloud, and you for security in the cloud. This page tests the line on four everyday areas. In each one, AWS gives you a base and the tools, and the rest waits for you to turn it on.
+[Part 1](PART1.md) drew the line: AWS is responsible for the cloud itself, and you for what you put in it. This page tests the line on four everyday areas. In each one, AWS gives you a base and the tools, and the rest waits for you to turn it on.
 
 The defaults and numbers on this page are from the AWS documentation in December 2026. They change, so check the linked pages before you rely on one.
 

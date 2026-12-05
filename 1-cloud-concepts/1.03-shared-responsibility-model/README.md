@@ -2,8 +2,10 @@
 
 The previous chapter asked who does the work, you or AWS. This chapter asks who is responsible when something goes wrong. AWS calls the answer the **shared responsibility model**:
 
-- **AWS** is responsible for security **of** the cloud: the buildings, the hardware, the network and the virtualization layer.
-- **You**, the customer, are responsible for security **in** the cloud: your data, who can access it, and how each service is configured.
+- **Of the cloud:** AWS is responsible for the cloud itself: the buildings, the hardware, the network and the virtualization layer.
+- **In the cloud:** you, the customer, are responsible for what you put in it, and how you set it up: your data, who can access it, and how each service is configured.
+
+AWS often writes it in security terms, security of the cloud and security in the cloud, but the same line runs through backups, monitoring and compliance too.
 
 The chapter first draws that line and shows how it moves from one service to another. Then it tests the line on four everyday areas: backups, security, monitoring and compliance. There is nothing to build yet.
 
@@ -20,12 +22,13 @@ Each part has its own page.
 
 | # | Part | What you learn |
 |---|---|---|
-| 1 | [The model](PART1.md) | Security of the cloud and security in the cloud, how the line moves between Amazon EC2, Amazon RDS, AWS Lambda and Amazon S3, and the part that never moves |
+| 1 | [The model](PART1.md) | Of the cloud and in the cloud, how the line moves between Amazon EC2, Amazon RDS, AWS Lambda and Amazon S3, and the part that never moves |
 | 2 | [Four areas](PART2.md) | Backups, security, monitoring and compliance: what AWS does by default, and what stays off until you turn it on |
 
 ## Further Reading
 
 - [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [Shared Responsibility Model for Resiliency (AWS Well-Architected, Reliability Pillar)](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/shared-responsibility-model-for-resiliency.html)
 - [Amazon EBS snapshots (Amazon EBS User Guide)](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html)
 - [Point-in-time backups for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html)
 - [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
