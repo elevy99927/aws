@@ -38,6 +38,8 @@ resource "aws_instance" "platform" {
     hostname       = local.hostname
     data_volume_id = aws_ebs_volume.data.id
     bedrock_region = var.bedrock_region
+    models         = jsonencode(var.models)
+    chat_enabled   = var.chat_enabled
   }))
   user_data_replace_on_change = true
 

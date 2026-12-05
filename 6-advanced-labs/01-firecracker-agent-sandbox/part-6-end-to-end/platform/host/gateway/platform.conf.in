@@ -1,0 +1,56 @@
+# The platform's gateway: nginx from Ubuntu's archive, on the host. Bootstrap writes this file to
+# /etc/nginx/conf.d/platform.conf with @PRIVATE_IP@ replaced. Every rule matches one exact path and forwards to one
+# fixed upstream on 127.0.0.1; the request's Host and SNI never choose the upstream. Anything else gets 404, and a
+# TLS handshake for another name is refused.
+
+ssl_certificate     /srv/platform/ca/gateway.crt;
+ssl_certificate_key /srv/platform/ca/gateway.key;
+server_tokens       off;
+log_format platform escape=json '{"time":"$time_iso8601","port":"$server_port","method":"$request_method",'
+                                '"path":"$uri","status":$status,"bytes":$body_bytes_sent,"secs":$request_time}';
+access_log /var/log/nginx/platform-access.log platform;   # the path only: no query string, no headers
+
+# Port 443, inference. Guests reach it through their host's local gateway.
+server {
+    listen @PRIVATE_IP@:443 ssl default_server;
+    ssl_reject_handshake on;
+}
+server {
+    listen @PRIVATE_IP@:443 ssl;
+    server_name platform.internal;
+    client_max_body_size 2m;
+    location = /v1/chat/completions { limit_except POST { deny all; } include /etc/nginx/platform-litellm.inc; }
+    location = /chat/completions    { limit_except POST { deny all; } include /etc/nginx/platform-litellm.inc; }
+    location / { return 404; }
+}
+
+# Port 8443, the issuer. Client hosts only; the issuer checks the bearer token.
+server {
+    listen @PRIVATE_IP@:8443 ssl default_server;
+    ssl_reject_handshake on;
+}
+server {
+    listen @PRIVATE_IP@:8443 ssl;
+    server_name platform.internal;
+    client_max_body_size 4k;
+    location ~ "^/v1/keys(/[A-Za-z0-9_-]{1,80})?$" {
+        limit_except GET POST DELETE { deny all; }
+        proxy_pass http://127.0.0.1:8081;
+        proxy_set_header Host 127.0.0.1;
+        proxy_read_timeout 90s;
+    }
+    location / { return 404; }
+}
+
+# Port 8448, the chat API for bots: the client API only, never Synapse's admin API.
+server {
+    listen @PRIVATE_IP@:8448 ssl default_server;
+    ssl_reject_handshake on;
+}
+server {
+    listen @PRIVATE_IP@:8448 ssl;
+    server_name platform.internal;
+    client_max_body_size 1m;
+    location /_matrix/client/ { proxy_pass http://127.0.0.1:8008; proxy_set_header Host platform.internal; }
+    location / { return 404; }
+}

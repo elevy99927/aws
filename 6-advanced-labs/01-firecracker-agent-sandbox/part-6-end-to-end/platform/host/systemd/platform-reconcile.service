@@ -1,0 +1,9 @@
+[Unit]
+Description=Platform reconcile: LiteLLM teams and issuer tokens from the clients parameter
+After=network-online.target platform-issuer.service
+RequiresMountsFor=/srv/platform
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/platform.env
+ExecStart=/usr/bin/python3 -I /opt/platform/reconcile/reconcile.py

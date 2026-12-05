@@ -1,0 +1,15 @@
+[Unit]
+Description=Platform: only root and LiteLLM's user reach the instance metadata
+# Before Docker, so no container starts before the rules are in place (containers restart with the daemon).
+DefaultDependencies=no
+Before=docker.service network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/platform/bootstrap/firewall.sh
+
+[Install]
+WantedBy=multi-user.target
+RequiredBy=docker.service

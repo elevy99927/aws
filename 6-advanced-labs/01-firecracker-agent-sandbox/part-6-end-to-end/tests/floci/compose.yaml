@@ -1,0 +1,80 @@
+# The test stack, on this computer only. run.sh starts it; nothing here talks to an AWS account.
+#   p6-floci     the AWS emulator. Its Bedrock runtime is a proxy to Ollama, so a Converse call gets a real answer.
+#   p6-ollama    a small Qwen model (OLLAMA_MODEL), on the CPU
+#   p6-postgres  LiteLLM's database
+#   p6-litellm   the platform's LiteLLM, the pinned image, with the platform's config. Only Bedrock's address is
+#                changed (to p6-floci), and its AWS credentials are Floci's fake ones.
+# Ports are published on 127.0.0.1 only. The passwords come from the env file run.sh writes for each run.
+name: p6-test
+
+services:
+  ollama:
+    image: ollama/ollama@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    container_name: p6-ollama
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 30
+
+  floci:
+    image: floci/floci:2.5.0@sha256:a0fbf944d7f338cc0856f1ef83831ea749ff2be71956eb7a7fce08fc21458e19
+    container_name: p6-floci
+    user: root
+    ports:
+      - "127.0.0.1:4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # Floci runs each EC2 instance and Lambda as a container
+    environment:
+      FLOCI_SERVICES_BEDROCK_RUNTIME_BACKEND: proxy
+      FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_URL: http://p6-ollama:11434/v1
+      FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_DEFAULT_MODEL: ${OLLAMA_MODEL:?}
+      FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_REQUEST_TIMEOUT_SECONDS: "300"
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  postgres:
+    image: postgres@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f # 16
+    container_name: p6-postgres
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_DB: litellm
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?}
+    tmpfs:
+      - /var/lib/postgresql/data # a fresh database every run, nothing left behind
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "litellm"]
+      interval: 3s
+      retries: 30
+
+  litellm:
+    image: ghcr.io/berriai/litellm@sha256:4adb70dded95fd0d67c836fe8dbaef80544ee1316614e93fcbf499532af02a6a # v1.108.20
+    container_name: p6-litellm
+    command: ["--config", "/config/config.yaml", "--port", "4000"]
+    ports:
+      - "127.0.0.1:14000:4000"
+    volumes:
+      - ${LITELLM_CONFIG_DIR:?}:/config:ro
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?}
+      DATABASE_URL: postgresql://litellm:${PG_PASSWORD:?}@p6-postgres:5432/litellm
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_REGION: us-east-1
+      DISABLE_ADMIN_UI: "True"
+      NO_DOCS: "True"
+      NO_OPENAPI: "True"
+      LITELLM_TELEMETRY: "False"
+      LITELLM_LOCAL_MODEL_COST_MAP: "True" # the price list inside the pinned image, not a download at start
+    depends_on:
+      postgres:
+        condition: service_healthy
+      floci:
+        condition: service_started
+
+volumes:
+  ollama-models:
+    name: p6-ollama-models

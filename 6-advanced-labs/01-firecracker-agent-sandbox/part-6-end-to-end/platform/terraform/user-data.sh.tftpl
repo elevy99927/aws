@@ -28,8 +28,14 @@ PRIVATE_IP=${private_ip}
 PLATFORM_HOSTNAME=${hostname}
 DATA_VOLUME_ID=${data_volume_id}
 BUNDLE_SHA256=${sha256}
+CHAT_ENABLED=${chat_enabled}
 ENV
 chmod 0644 /etc/platform.env
+# The model aliases and their Bedrock inference profiles, for LiteLLM's config (render_config.py).
+cat > /etc/platform-models.json <<'JSON'
+${models}
+JSON
+chmod 0644 /etc/platform-models.json
 
 install -m 0644 /opt/platform/systemd/platform-bootstrap.service /etc/systemd/system/
 systemctl daemon-reload

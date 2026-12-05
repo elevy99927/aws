@@ -3,3 +3,4 @@
 !.terraform.lock.hcl
 .build/
 *.auto.tfvars
+__pycache__/
