@@ -12,6 +12,7 @@ limits.md
 errors/
 test-tf/
 .video-upgrade/
+.vscode/
 **/ssh/terraform-key
 **/ssh/terraform-key.pub
 
