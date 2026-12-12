@@ -118,8 +118,8 @@ variable "clients" {
     }
   }
   validation {
-    condition     = alltrue([for name in keys(var.clients) : can(regex("^[a-z][a-z0-9_-]{1,30}$", name))])
-    error_message = "clients: names are lower-case letters, digits, - and _."
+    condition     = alltrue([for name in keys(var.clients) : can(regex("^[a-z][a-z0-9_-]{1,30}$", name)) && name != "platform-health"])
+    error_message = "clients: names are lower-case letters, digits, - and _; platform-health is the host's own."
   }
   validation {
     condition     = alltrue(flatten([for c in values(var.clients) : [for m in c.models : contains(keys(var.models), m)]]))
@@ -130,6 +130,12 @@ variable "clients" {
     c.key_budget_usd > 0 && c.daily_budget_usd >= c.key_budget_usd && c.keys_alive >= 1 && c.keys_per_hour >= c.keys_alive])
     error_message = "clients: budgets above 0, the daily budget at least one key's, keys_per_hour at least keys_alive."
   }
+}
+
+# The chat server (Synapse and Element Web). Off until it's built; the gateway's chat port answers 404 meanwhile.
+variable "chat_enabled" {
+  type    = bool
+  default = false
 }
 
 variable "log_retention_days" {

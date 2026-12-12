@@ -1,0 +1,25 @@
+[Unit]
+Description=Platform issuer (15-minute LiteLLM keys), 127.0.0.1:8081
+After=network-online.target docker.service
+RequiresMountsFor=/srv/platform
+
+[Service]
+User=platform-issuer
+Group=platform-issuer
+EnvironmentFile=/etc/platform.env
+ExecStart=/usr/bin/python3 -I /opt/platform/issuer/issuer.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/srv/platform/issuer
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

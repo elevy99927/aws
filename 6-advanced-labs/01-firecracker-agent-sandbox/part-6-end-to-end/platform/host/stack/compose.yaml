@@ -1,0 +1,57 @@
+# The platform's containers. Bootstrap runs `docker compose --env-file /srv/platform/secrets/stack.env up -d`
+# (platform-stack.service). The images come from versions.lock, by digest, through stack.env; the secrets are
+# files on the data volume, made at first boot. The gateway, the issuer and reconcile are not containers: they run
+# on the host (nginx from Ubuntu's archive, Python's standard library).
+name: platform
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?}
+    container_name: platform-postgres
+    user: "${POSTGRES_UID:?}:${POSTGRES_UID:?}"   # its own host user, not the image's 999 (see bootstrap.sh)
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_DB: litellm
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg-password
+    volumes: # create_host_path false: without the data volume mounted, the container fails instead of starting empty
+      - {type: bind, source: /srv/platform/postgres, target: /var/lib/postgresql/data, bind: {create_host_path: false}}
+      - {type: bind, source: /srv/platform/secrets/pg-password, target: /run/secrets/pg-password, read_only: true, bind: {create_host_path: false}}
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "litellm"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  litellm:
+    image: ${LITELLM_IMAGE:?}
+    container_name: platform-litellm
+    # Host networking: with the metadata hop limit at 1, a container on a Docker bridge can't reach the instance
+    # role, and LiteLLM needs it for Bedrock. Its own uid is the only non-root user the metadata firewall allows.
+    network_mode: host
+    user: "${LITELLM_UID:?}:${LITELLM_UID:?}"
+    command: ["--config", "/config/config.yaml", "--host", "127.0.0.1", "--port", "4000"]
+    volumes:
+      - {type: bind, source: /srv/platform/litellm, target: /config, read_only: true, bind: {create_host_path: false}}
+    environment:
+      HOME: /tmp
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?}
+      DATABASE_URL: postgresql://litellm:${PG_PASSWORD:?}@127.0.0.1:5432/litellm
+      AWS_REGION: ${BEDROCK_REGION:?}
+      DISABLE_ADMIN_UI: "True"
+      NO_DOCS: "True"
+      NO_OPENAPI: "True"
+      LITELLM_TELEMETRY: "False"
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"   # the price list in the image, not a download at start
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      start_period: 60s
+      retries: 30
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
