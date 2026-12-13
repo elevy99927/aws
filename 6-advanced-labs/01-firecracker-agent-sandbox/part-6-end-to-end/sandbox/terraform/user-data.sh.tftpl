@@ -29,5 +29,8 @@ chmod 0644 /etc/sandbox/config.json /etc/sandbox/bundle.env
 
 install -m 0644 /opt/sandbox/systemd/sandbox-bootstrap.service /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now sandbox-bootstrap.service
+systemctl enable sandbox-bootstrap.service
+# --no-block: this script runs inside cloud-final.service, and the unit is ordered after it. A blocking start
+# would wait for cloud-final, which waits for this script: a deadlock (seen on the platform's first AWS run).
+systemctl start --no-block sandbox-bootstrap.service
 echo "stage 0 done"

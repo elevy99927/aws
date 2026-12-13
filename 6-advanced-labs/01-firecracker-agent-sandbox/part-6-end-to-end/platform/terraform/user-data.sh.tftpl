@@ -39,5 +39,8 @@ chmod 0644 /etc/platform-models.json
 
 install -m 0644 /opt/platform/systemd/platform-bootstrap.service /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now platform-bootstrap.service
+systemctl enable platform-bootstrap.service
+# --no-block: this script runs inside cloud-final.service, and the unit is ordered after it. A blocking start
+# would wait for cloud-final, which waits for this script: a deadlock (seen on the first AWS run, 2026-12-12).
+systemctl start --no-block platform-bootstrap.service
 echo "stage 0 done"
