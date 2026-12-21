@@ -148,11 +148,11 @@ We found no independent measurement of either number.
 | Part | What we do | Account |
 |---|---|---|
 | 1 | This page: the problem, the company, the product, a critical look | No |
-| 2 | Checkpoints: capture Claude Code sessions with the open-source CLI | No |
+| 2 | [Checkpoints](../part-2-checkpoints-capture-agent-sessions/README.md): capture Claude Code sessions with the open-source CLI | No |
 | 3 | Trails, review agents and Gates on a mirrored GitHub repo | Yes |
 | 4 | Continuous Memory: Graph and Brain (optional) | Partly |
 
-**Next:** Part 2, *Checkpoints: capture agent sessions*.
+**Next:** [Part 2, *Checkpoints: capture agent sessions*](../part-2-checkpoints-capture-agent-sessions/README.md).
 
 ## Sources
 

@@ -13,7 +13,7 @@
 | What | URL |
 |---|---|
 | Launch post (2026-10-26) | https://entire.com/blog/the-git-forge-for-agent-human-collaboration |
-| CLI repo (MIT, v0.13.6 at planning time) | https://github.com/entireio/cli |
+| CLI repo (MIT, v0.13.6 at planning time; v0.14.1 on 2026-12-20) | https://github.com/entireio/cli |
 | Docs | https://docs.entire.com (index: https://docs.entire.com/llms.txt) |
 | Quickstart, install, Claude Code | https://docs.entire.com/quickstart · /installation · /agents/claude-code |
 | Trails review agents, Gates | https://docs.entire.com/guides/trails/agents · /guides/trails/gates |
@@ -75,15 +75,17 @@ Deliverables: one draw.io diagram (developer and agents → push → Trail → r
 
 ### Part 2 — Checkpoints: capture agent sessions
 
-No account needed: the CLI's local capture works with plain GitHub.
+No account needed: the CLI's local capture works with plain GitHub. **Revised 2026-12-20** after the pre-writer's research against CLI v0.14.1 and the author's decisions (outline and lab plan approved). The lab page draft is in `part-2-checkpoints-capture-agent-sessions/`.
 
-1. Install: `brew install --cask entireio/tap/entire`. On the Linux laptop, use `curl -fsSL https://entire.com/install.sh | bash`. Check `entire --version`.
-2. In a sample repo: `entire enable --yes --agent claude-code`. Show what it changed: lifecycle hooks in `.claude/settings.json`, Git hooks, `.entire/settings.json`.
-3. Run a short Claude Code session that changes the code, then commit. Show the `Entire-Checkpoint` trailer on the commit.
-4. `entire checkpoint list`, `entire checkpoint explain <id>`: the prompts, the transcript and the files touched.
-5. `git push`, then `git ls-remote origin 'refs/entire/*'`: the checkpoints travel with the code.
-6. **Security segment (mandatory):** transcripts go to the remote. A public repo makes them readable by anyone, and redaction is best effort. The options are `--skip-push-sessions` or a separate private checkpoint repo (`--checkpoint-remote`).
-7. `entire session resume <branch>`, and the clean-up (`entire disable`).
+1. Install: `brew install --cask entireio/tap/entire`. On Linux, `curl -fsSL https://entire.com/install.sh | bash`. Check with `entire version`.
+2. In a private sample repo (`entire-checkpoints-demo`, the files in `sample/`), on a branch: `entire enable --yes --agent claude-code --telemetry=false`. `--yes` alone would accept anonymous telemetry. Show what it changed: lifecycle hooks in `.claude/settings.json`, `.entire/settings.json` and `.entire/.gitignore`, and the Git hooks. Commit the settings before the agent session.
+3. Run a short Claude Code session that fixes the slugify bug (the prompt ends with "Don't commit"), then commit ourselves. Answer the question "Link this commit to session context?", and show the `Entire-Checkpoint` trailer.
+4. `entire checkpoint list`, `entire checkpoint explain --commit HEAD` and `--full`: the prompts, the transcript and the files touched.
+5. Before the push: `git for-each-ref refs/entire/checkpoints/` and `entire checkpoint list --outgoing`.
+6. **Security segment (mandatory, before the push):** anyone with access to the repository can read its checkpoints, so a private repo still exposes them to every collaborator. Redaction is a safety net, not a guarantee.
+7. `git push`, then `git ls-remote origin 'refs/entire/checkpoints/*'`: the checkpoint is on the checkpoint destination remote.
+8. Where transcripts go: with the code, a separate private repo (`entire configure --checkpoint-remote github:<owner>/<repo>`), or local only (`entire configure --local --skip-push-sessions`, shown live). These are flags of `entire configure` and `entire enable`, not of `git push`.
+9. `entire session resume <branch>` (in a fresh clone if the rehearsal works), then `entire disable`. Plain disable only stops the capture; `entire disable --uninstall` and `entire checkpoint delete` are on the lab page. Part 3 reuses the repo.
 
 ### Part 3 — Trails, review agents and Gates
 
