@@ -1,0 +1,100 @@
+#!/bin/bash
+# sandbox-launch: the only code that builds a jail, starts a microVM and switches a slot's firewall stage. It runs
+# as root, through sudo, for the supervisor (user sandbox): /etc/sudoers.d/sandbox allows this one file.
+# Fixed verbs, every argument checked against a pattern; it never takes a path from its caller.
+#
+#   sandbox-launch boot  <slot> <jail id> <review|summary|probe|build>   a fresh disk copy, the jailer, boot
+#   sandbox-launch stage <slot> <fetch|review|summary|closed>            the slot's firewall chain
+#   sandbox-launch stop  <jail id>                                       kill the microVM, delete its jail
+#   sandbox-launch stop-all                                              every microVM, every jail, every slot closed
+set -euo pipefail
+BASE=/srv/jailer                 # root-owned; the jailer makes firecracker/<id>/root under it
+IMAGES=/var/lib/sandbox/images   # review-base.ext4, summary-base.ext4 (root-owned, never written to)
+LOGS=/var/log/sandbox/console
+KERNEL=/var/lib/sandbox/vmlinux
+CONFIG=/etc/sandbox/config.json
+SLOTS=$(python3 -c 'import json; print(json.load(open("/etc/sandbox/config.json"))["tap_slots"])')
+ID_RE='^[0-9A-Za-z-]{1,60}$'
+
+die() { echo "sandbox-launch: $*" >&2; exit 2; }
+slot_ok() { [[ $1 =~ ^[0-9]$ ]] && [ "$1" -lt "$SLOTS" ] || die "bad slot"; }
+id_ok() { [[ $1 =~ $ID_RE ]] || die "bad jail id"; }
+
+stage() {
+  local n=$1 st=$2 c="SBX-SLOT$1"
+  slot_ok "$n"
+  iptables -F "$c"
+  case $st in
+    fetch) iptables -A "$c" -p tcp -m multiport --dports 443,3128 -j ACCEPT ;;
+    review | summary) iptables -A "$c" -p tcp --dport 443 -j ACCEPT ;;
+    closed) ;;
+    *) die "bad stage" ;;
+  esac
+  iptables -A "$c" -p tcp -j REJECT --reject-with tcp-reset
+  iptables -A "$c" -j DROP
+  echo "slot$n: $st"
+}
+
+stop() {
+  local id=$1 pid
+  id_ok "$id"
+  pkill -9 -f -- "--id $id( |$)" 2> /dev/null || true
+  for _ in $(seq 1 20); do pgrep -f -- "--id $id( |$)" > /dev/null || break; sleep 0.25; done
+  # The jail holds only what this script put there; refuse anything that isn't a plain directory.
+  local d="$BASE/firecracker/$id"
+  if [ -e "$d" ]; then
+    [ -L "$d" ] && die "jail is a symlink"
+    rm -rf --one-file-system "$d"
+  fi
+  rmdir "/sys/fs/cgroup/firecracker/$id" 2> /dev/null || true
+  echo "stopped $id"
+}
+
+boot() {
+  local n=$1 id=$2 role=$3 img vcpu mem
+  slot_ok "$n"; id_ok "$id"
+  case $role in
+    review) img=review-base.ext4; vcpu=2; mem=4096 ;;
+    build) img=review-build.ext4; vcpu=2; mem=4096 ;;
+    summary) img=summary-base.ext4; vcpu=1; mem=1024 ;;
+    probe) img=summary-base.ext4; vcpu=1; mem=512 ;;
+    *) die "bad role" ;;
+  esac
+  [ -f "$IMAGES/$img" ] && [ ! -L "$IMAGES/$img" ] || die "no image $img"
+  local uid=$((10000 + n)) host="172.16.0.$((4 * n + 1))" guest="172.16.0.$((4 * n + 2))"
+  local jail="$BASE/firecracker/$id" root="$BASE/firecracker/$id/root"
+  [ -e "$jail" ] && die "jail $id exists"
+  install -d -m 0755 "$BASE" "$BASE/firecracker" "$jail" "$root" "$LOGS"
+  # The guest's own disk copy, sparse, owned by the slot's user. Never a hard link to the base image.
+  if [ "$role" = build ]; then mv "$IMAGES/$img" "$root/rootfs.ext4"; else cp --sparse=always "$IMAGES/$img" "$root/rootfs.ext4"; fi
+  chown "$uid:$uid" "$root/rootfs.ext4" && chmod 0600 "$root/rootfs.ext4"
+  install -m 0444 -o root -g root "$KERNEL" "$root/vmlinux"
+  # The address comes from the kernel's ip= argument (option B): the host never mounts the guest's disk.
+  cat > "$root/vm.json" << JSON
+{"boot-source": {"kernel_image_path": "vmlinux",
+   "boot_args": "console=ttyS0 reboot=k panic=1 root=/dev/vda rw ip=$guest::$host:255.255.255.252::eth0:off"},
+ "drives": [{"drive_id": "rootfs", "path_on_host": "rootfs.ext4", "is_root_device": true, "is_read_only": false}],
+ "network-interfaces": [{"iface_id": "eth0", "host_dev_name": "tap$n", "guest_mac": "06:00:AC:10:00:$(printf %02X $((4 * n + 2)))"}],
+ "machine-config": {"vcpu_count": $vcpu, "mem_size_mib": $mem}}
+JSON
+  chmod 0444 "$root/vm.json"
+  # The jailer: the slot's user, its own cgroup with CPU and memory caps, a file-size limit, default seccomp.
+  (setsid /usr/local/bin/jailer --id "$id" --exec-file /usr/local/bin/firecracker --uid "$uid" --gid "$uid" \
+    --chroot-base-dir "$BASE" --cgroup-version 2 \
+    --cgroup "memory.max=$(((mem + 512) * 1048576))" --cgroup "cpu.max=$((vcpu * 100000)) 100000" \
+    --resource-limit fsize=34359738368 \
+    -- --config-file vm.json --no-api) < /dev/null 2>&1 | head -c 5000000 > "$LOGS/$id.log" 2> /dev/null &
+  echo "booted $id on slot $n ($role, $vcpu vCPU, $mem MiB)"
+}
+
+case ${1:-} in
+  boot) [ $# -eq 4 ] || die "usage: boot <slot> <jail id> <role>"; boot "$2" "$3" "$4" ;;
+  stage) [ $# -eq 3 ] || die "usage: stage <slot> <stage>"; stage "$2" "$3" ;;
+  stop) [ $# -eq 2 ] || die "usage: stop <jail id>"; stop "$2" ;;
+  stop-all)
+    for d in "$BASE"/firecracker/*/; do [ -d "$d" ] && stop "$(basename "$d")"; done
+    pkill -9 -x firecracker 2> /dev/null || true
+    for n in $(seq 0 $((SLOTS - 1))); do stage "$n" closed > /dev/null; done
+    echo "all microVMs stopped, every slot closed" ;;
+  *) die "usage: boot | stage | stop | stop-all" ;;
+esac

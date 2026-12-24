@@ -1,0 +1,85 @@
+# The review microVM's five tools, one service each, all on the same read-only checkout (/work/repo).
+# The three scanners from Parts 3 to 5 have no network at all. The two AI reviewers use the guest's own network,
+# where the only reachable address is the host's gateway (172.16.255.1, platform.internal): the firewall on the host
+# allows nothing else. Only these two get the key file, a tmpfs file in the guest (/run/keys/review).
+# Images are pinned and were loaded when the image was built: nothing is pulled at run time.
+x-scanner: &scanner
+  network_mode: none
+  pull_policy: never
+
+services:
+  semgrep:
+    <<: *scanner
+    image: ${SEMGREP_IMAGE}
+    volumes:
+      - /work/repo:/workspace:ro
+      - /work/out:/results
+      - /opt/review/rules:/rules:ro
+    environment: [HOME=/tmp, SEMGREP_SEND_METRICS=off, SEMGREP_ENABLE_VERSION_CHECK=0]
+    command: semgrep scan --config /rules --metrics=off --disable-version-check --json --output /results/semgrep.json /workspace
+
+  trivy:
+    <<: *scanner
+    image: ${TRIVY_IMAGE}
+    volumes:
+      - /work/repo:/workspace:ro
+      - /work/out:/results
+      - /opt/review/trivy-cache:/root/.cache/trivy
+    command: fs --scanners vuln,misconfig --skip-db-update --skip-check-update --offline-scan --cache-dir /root/.cache/trivy --format json --output /results/trivy.json /workspace
+
+  gitleaks:
+    <<: *scanner
+    image: ${GITLEAKS_IMAGE}
+    volumes:
+      - /work/repo:/workspace:ro
+      - /work/out:/results
+    # Only the pull request's own commits, and never a secret's value in the report.
+    command: git /workspace --log-opts=${BASE_SHA}..${HEAD_SHA} --redact --report-format json --report-path /results/gitleaks.json --exit-code 0
+
+  pr-agent:
+    image: ${PR_AGENT_IMAGE}
+    network_mode: host
+    pull_policy: never
+    volumes:
+      - /work/repo:/repo:ro
+      - /work/out:/out
+      - /run/keys/review:/run/keys/review:ro
+      - /usr/local/share/ca-certificates/platform-ca.crt:/ca.crt:ro
+    working_dir: /repo
+    environment:
+      SSL_CERT_FILE: /ca.crt
+      CONFIG__MODEL: openai/review-model
+      CONFIG__FALLBACK_MODELS: "[]"
+      CONFIG__CUSTOM_MODEL_MAX_TOKENS: "200000"
+      CONFIG__NO_TEMPERATURE_MODELS: '["openai/review-model"]'
+      OPENAI__API_BASE: https://platform.internal/v1
+      # Settings come only from here: never from the repository (.pr_agent.toml, AGENTS.md) or a global file.
+      CONFIG__USE_REPO_SETTINGS_FILE: "false"
+      CONFIG__USE_GLOBAL_SETTINGS_FILE: "false"
+      CONFIG__REPO_CONTEXT_FILES: "[]"
+      CONFIG__PUBLISH_OUTPUT_PROGRESS: "false"
+      CONFIG__AI_TIMEOUT: "300"
+    entrypoint: ["sh", "-c", "export OPENAI__KEY=$$(cat /run/keys/review); exec python -m pr_agent.cli --diff-file /out/change.diff --output /out/pr-agent.md --json-output /out/pr-agent.json review > /out/pr-agent.log 2>&1"]
+
+  opencode:
+    image: ${OPENCODE_IMAGE}
+    network_mode: host
+    pull_policy: never
+    volumes:
+      - /work/repo:/review/repo:ro
+      - /work/out/change.diff:/review/change.diff:ro
+      - /work/out:/out
+      - /opt/review/opencode:/etc/opencode:ro
+      - /run/keys/review:/run/keys/review:ro
+      - /usr/local/share/ca-certificates/platform-ca.crt:/ca.crt:ro
+    working_dir: /review
+    environment:
+      NODE_EXTRA_CA_CERTS: /ca.crt
+      HOME: /tmp/home
+      # The agent comes only from /etc/opencode: the repository's own config and agents are ignored.
+      OPENCODE_CONFIG: /etc/opencode/opencode.json
+      OPENCODE_DISABLE_PROJECT_CONFIG: "true"
+      OPENCODE_DISABLE_AUTOUPDATE: "true"
+      OPENCODE_DISABLE_MODELS_FETCH: "true"
+      OPENCODE_DISABLE_CLAUDE_CODE: "true"
+    entrypoint: ["sh", "-c", "mkdir -p /tmp/home && exec opencode run --standalone --agent reviewer --format json \"$$(cat /etc/opencode/prompt.txt)\" > /out/opencode.ndjson 2> /out/opencode.err"]

@@ -1,7 +1,19 @@
 #!/bin/bash
-# The supervisor's command line, run as the sandbox user. Milestone 5 replaces this stub with the Python package.
-#   sandboxctl wake <run id>     look at the ledger now (the run is already there)
-#   sandboxctl rerun <run id>    make a new run for the same commit
+# The supervisor's command line, run as the sandbox user (the SSM wrappers call it through runuser).
+#   sandboxctl wake <run id>     the run is already in the ledger: tell the supervisor to look now
+#   sandboxctl rerun <run id>    a new run for the same commit (an operator's request, through SSM)
+#   sandboxctl status            the runs this host knows, newest first
 set -euo pipefail
-echo "sandboxctl $*: the supervisor isn't built yet (milestone 5)" >&2
-exit 3
+cmd=${1:-}; id=${2:-}
+case $cmd in
+  wake)
+    [[ $id =~ ^[0-9A-HJKMNP-TV-Z]{26}$ ]] || { echo "sandboxctl: bad run id" >&2; exit 2; }
+    : > "/run/sandbox/wake/$id"
+    echo "woke the supervisor for run $id" ;;
+  rerun)
+    [[ $id =~ ^[0-9A-HJKMNP-TV-Z]{26}$ ]] || { echo "sandboxctl: bad run id" >&2; exit 2; }
+    cd /opt/sandbox && exec python3 -m sandbox.rerun "$id" "${SSM_COMMAND_ID:-manual}" ;;
+  status)
+    cd /opt/sandbox && exec python3 -m sandbox.status ;;
+  *) echo "usage: sandboxctl wake|rerun <run id> | status" >&2; exit 2 ;;
+esac

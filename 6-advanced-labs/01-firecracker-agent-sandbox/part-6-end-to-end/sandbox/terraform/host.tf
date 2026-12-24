@@ -56,6 +56,8 @@ resource "aws_instance" "host" {
   root_block_device {
     volume_size           = var.root_volume_size
     volume_type           = "gp3"
+    iops                  = 6000 # every run copies a guest disk of a few GB: faster than the default 3000 / 125 MB/s
+    throughput            = 500
     encrypted             = true
     delete_on_termination = true
   }

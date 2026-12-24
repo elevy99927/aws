@@ -20,3 +20,9 @@ test-tf/
 tfplan
 *.tfplan
 __pycache__/
+
+
+#Personal
+exam-senior-devops/
+reports/
+research_notes/

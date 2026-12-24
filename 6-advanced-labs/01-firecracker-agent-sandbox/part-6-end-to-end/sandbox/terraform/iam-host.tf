@@ -70,7 +70,7 @@ data "aws_iam_policy_document" "host" {
     sid = "Ledger"
     actions = [
       "dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem",
-      "dynamodb:ConditionCheckItem", "dynamodb:Query",
+      "dynamodb:ConditionCheckItem", "dynamodb:Query", "dynamodb:Scan",
     ]
     resources = [aws_dynamodb_table.ledger.arn, "${aws_dynamodb_table.ledger.arn}/index/*"]
   }

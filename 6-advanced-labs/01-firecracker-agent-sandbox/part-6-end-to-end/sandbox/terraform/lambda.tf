@@ -1,6 +1,7 @@
-# The webhook: a Lambda with a public Function URL. Auth NONE because GitHub can't sign AWS requests; the
-# signature check in app.py is the gate. With NONE, the provider (6.28 or newer) adds the two public permissions
-# itself, so there's no aws_lambda_permission here to collide with them.
+# The webhook: a Lambda with a Function URL that only a signed AWS request can call (AWS_IAM). Nothing in this lab is
+# reachable from the internet, so GitHub doesn't call it: a delivery is simulated with scripts/deliver.sh, a curl
+# call signed with your own AWS identity, and the GitHub signature check in app.py still runs on every delivery.
+# (To take real webhooks from GitHub you'd switch to NONE in an account where a public URL is allowed.)
 data "archive_file" "ingress" {
   type             = "zip"
   source_file      = "${path.module}/../lambda/ingress/app.py"
@@ -43,6 +44,6 @@ resource "aws_lambda_function" "ingress" {
 
 resource "aws_lambda_function_url" "ingress" {
   function_name      = aws_lambda_function.ingress.function_name
-  authorization_type = "NONE"
+  authorization_type = "AWS_IAM"
   invoke_mode        = "BUFFERED"
 }

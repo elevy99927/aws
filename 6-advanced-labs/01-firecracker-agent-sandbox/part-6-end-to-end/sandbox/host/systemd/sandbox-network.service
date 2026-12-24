@@ -1,0 +1,14 @@
+[Unit]
+Description=Sandbox network: TAPs, the gateway address 172.16.255.1, the guest firewall (Agents Sandbox)
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target nginx.service tinyproxy.service sandbox-supervisor.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/sandbox/bootstrap/network.sh
+
+[Install]
+WantedBy=multi-user.target

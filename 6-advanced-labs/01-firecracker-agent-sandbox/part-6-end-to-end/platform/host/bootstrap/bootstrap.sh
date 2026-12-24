@@ -48,7 +48,7 @@ packages() {
       cmp -s - <(printf '%s\n' "${want[@]}" | sort); then
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq --snapshot "$APT_SNAPSHOT"
-    apt-get install -y -qq --no-install-recommends "${want[@]}" > /dev/null
+    apt-get install -y -qq --no-install-recommends --snapshot "$APT_SNAPSHOT" "${want[@]}" > /dev/null
     log packages "installed ${want[*]}"
   fi
   if ! command -v cosign > /dev/null; then   # not in Ubuntu's archive: the release binary, checked by its hash

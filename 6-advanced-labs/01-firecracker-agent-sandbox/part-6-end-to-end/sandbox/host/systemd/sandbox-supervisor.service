@@ -1,0 +1,22 @@
+[Unit]
+Description=Sandbox supervisor: claims runs from the ledger and drives the microVMs (Agents Sandbox)
+After=network-online.target sandbox-network.service nginx.service tinyproxy.service
+Wants=network-online.target
+Requires=sandbox-network.service
+
+[Service]
+User=sandbox
+Group=sandbox
+WorkingDirectory=/opt/sandbox
+ExecStartPre=+/usr/bin/install -d -m 0755 -o sandbox -g sandbox /run/sandbox /run/sandbox/wake
+ExecStart=/usr/bin/python3 -m sandbox.supervisor
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/sandbox/supervisor.log
+StandardError=append:/var/log/sandbox/supervisor.log
+NoNewPrivileges=no
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

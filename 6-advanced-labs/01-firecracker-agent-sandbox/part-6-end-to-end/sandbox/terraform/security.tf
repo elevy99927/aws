@@ -1,4 +1,4 @@
-# Nothing comes in at all: people use SSM Session Manager, GitHub reaches the Lambda, not the host.
+# Nothing comes in at all: people use SSM Session Manager, and a delivery reaches the Lambda, not the host.
 # Out: HTTPS and HTTP to anywhere (GitHub, SSM, S3, DynamoDB, apt, the guests' image build), and the platform's
 # issuer and chat ports to the platform's address only. Inference (443) is covered by the HTTPS rule.
 resource "aws_security_group" "host" {
