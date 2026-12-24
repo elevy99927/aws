@@ -2,6 +2,8 @@
 
 **Status:** 2026-11-13. Part 1 recorded, Part 2 built and tested (page: [`part-2-ubuntu-microvm`](part-2-ubuntu-microvm/README.md)), Part 3 built and tested (page: [`part-3-three-agents`](part-3-three-agents/README.md)). Five parts, one video each (Part 2 and Part 5 may each become two). The two earlier drafts in this folder (`firecracker_security_sandbox_lab_plan.md`, `ai_agents_business_use_case.md`) stay as background; this file is the plan.
 
+**Update, 2026-12-24:** the lab grew from five parts to eight. Parts 1 to 4 below are as built. The Part 5 described below was split: Part 5 is now *Two microVMs in parallel*, Part 6 *The full system and the model platform*, Part 7 *The agents in microVMs*, and Part 8 *The chat rooms*. The table and sections below still show the first, five-part plan.
+
 **Name:** *Firecracker Lab: Run AI Agents in Isolated MicroVMs*. Same pattern as 3.01 Lab 4, *Firecracker Lab: Run Your Own MicroVM*. Runner-up: *Firecracker Lab: A PR-Triggered Agent Sandbox*. Folder: `01-firecracker-agent-sandbox`.
 
 **Prerequisite:** 3.01 Lab 4 (the `m7i-flex.large` host with nested virtualization, Ubuntu 24.04, Firecracker v1.17.0, TAP networking, the API). The host stays the same; the guest changes from BusyBox to Ubuntu.

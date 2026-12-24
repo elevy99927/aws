@@ -13,7 +13,7 @@ Before running several services on ECS, it helps to see why applications are spl
 
 ---
 
-[⬅ Previous: 3.11 Project: Simple Website on Lambda](../simple-website-lambda/) | [🏠 Home](../README.md) | [Next: 3.13 Databases ➡](../3.13-databases/README.md)
+[⬅ Previous: 3.11 Project: Simple Website on Lambda](../simple-website-lambda/README.md) | [🏠 Home](../README.md) | [Next: 3.13 Databases ➡](../3.13-databases/README.md)
 
 ---
 

@@ -1,5 +1,7 @@
 # 3.04 Monitoring & Auditing
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - Amazon CloudWatch – metrics, alarms, dashboards, logs

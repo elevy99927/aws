@@ -91,7 +91,7 @@
 
 **Part G: Clean up**
 
-10. Delete the service, the cluster and the security group `fargate-tasks-sg`, and deregister the task definition. Keep **`ecs-vpc`** and **`ecsTaskExecutionRole`**: the next labs use them.
+10. Stopping here? Delete the service, the cluster and the security group `fargate-tasks-sg`, and deregister the task definition. Continuing to [Lab 4](jb-lab-4.md)? Delete only the service, and keep the cluster `ecs-fargate` and `fargate-tasks-sg`. Either way, keep **`ecs-vpc`** and **`ecsTaskExecutionRole`**: the next labs use them.
 
 ### Questions
 

@@ -1,5 +1,7 @@
 # 2.03 Secrets Management
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - Why secrets must never be hardcoded in code, AMIs, user data or Git

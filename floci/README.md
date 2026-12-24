@@ -1,6 +1,6 @@
 # Floci: AWS on Your Computer
 
-[⬅ Back to the course](../README.md)
+[⬅ Previous: 5.02 Terraform Basic Commands](../5-terraform/5.02-terraform-basic-commands/README.md) | [🏠 Home](../README.md)
 
 [Floci](https://floci.io/aws/) is a free, open-source (MIT) emulator of the AWS APIs. It runs as one Docker container on `http://localhost:4566`, and the AWS CLI, Terraform and the SDKs talk to it exactly as they talk to AWS, apart from the endpoint. EC2 instances become Docker containers, S3 buckets and DynamoDB tables really store data (in memory, by default), and nothing is billed.
 

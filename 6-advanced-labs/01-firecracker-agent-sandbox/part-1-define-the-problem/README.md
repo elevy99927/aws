@@ -1,6 +1,6 @@
 # Part 1: Define the problem
 
-*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 1 of 5. A talk, no terminal: the problem, two options, why Firecracker, the plan and the roadmap.
+*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 1 of 8. A talk, no terminal: the problem, two options, why Firecracker, the plan and the roadmap.
 
 <!-- video: add the embed when Part 1 is uploaded again (the earlier upload was removed from the channel) -->
 
@@ -56,7 +56,9 @@ Two limits, said up front:
 | 3 | [`part-3-three-agents`](../part-3-three-agents/) | Three agents: a git URL in, JSON results out |
 | 4 | [`part-4-lambda-webhook`](../part-4-lambda-webhook/) | The Lambda and the webhook: a pull request starts a job on its own |
 | 5 | [`part-5-parallel-microvms`](../part-5-parallel-microvms/) | Two microVMs in parallel: two pull requests, two scans at the same time on one host |
-| 6 | [`part-6-end-to-end`](../part-6-end-to-end/) | End to end, in Terraform (work in progress). The AI reviewer and the Matrix rooms come after it |
+| 6 | [`part-6-end-to-end`](../part-6-end-to-end/) | The full system in Terraform, and the model platform (work in progress) |
+| 7 | coming next | The AI reviewers, running in microVMs |
+| 8 | planned | The chat rooms: a Matrix server with a room per job |
 
 The full plan, with the decisions and risks: [chapters-plan.md](../chapters-plan.md).
 

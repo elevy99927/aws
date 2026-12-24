@@ -1,5 +1,7 @@
 # 2.01 AWS Global Infrastructure
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - Regions – how to choose one (compliance, latency, service availability, pricing)

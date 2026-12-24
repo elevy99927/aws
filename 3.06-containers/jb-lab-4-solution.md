@@ -3,6 +3,8 @@
 [⬅ Lab 4](jb-lab-4.md) | [⬅ Back to 3.06 Containers](README.md) | [Lab 5 ➡](jb-lab-5.md)
 
 > Tested in `us-east-1` with Docker Desktop on an Apple Silicon Mac, on the `ecs-fargate` cluster and the ALB from Lab 3. The image is 26.3 MB, and the v1 → v2 rollout took **300 seconds**.
+>
+> Since that run, Lab 3 became standalone. The ALB `ecs-alb` now comes from [Lab 2](jb-lab-2.md), and the security group rule that lets it reach the tasks is added in Part D. The lookup commands at the start of Solution 2 and that rule haven't been re-run on AWS yet.
 
 **Jump to:** [Solution 1: Console](#solution-1-console-ui) · [Solution 2: AWS CLI](#solution-2-aws-cli) · [Answers](#answers) · [Solution 3: Terraform](#solution-3-terraform)
 
@@ -59,7 +61,7 @@ Open the image → **Scanning and vulnerabilities**. *Scan on push* ran the **ba
 ### Part D: Run it on Fargate
 
 1. **ECS → Task definitions → Create**: family `web`, **AWS Fargate**, Linux/X86_64, **0.25 vCPU / 0.5 GB**, task execution role `ecsTaskExecutionRole`, container `web`, image URI **`<account-id>.dkr.ecr.us-east-1.amazonaws.com/web:v1`** (use **Browse ECR images** to pick it), container port **80**.
-2. **EC2 → Target groups → Create**: **IP addresses**, `web-tg`, HTTP:80, health check `/`. In the ALB's HTTP:80 listener, add a rule with priority **40**: path **`/web*`** → `web-tg`.
+2. **EC2 → Target groups → Create**: **IP addresses**, `web-tg`, HTTP:80, health check `/`. In the ALB's HTTP:80 listener, add a rule with priority **40**: path **`/web*`** → `web-tg`. In **EC2 → Security groups → `fargate-tasks-sg` → Edit inbound rules**, add **HTTP 80** with source **`ecs-alb-sg`**, so the ALB can reach the tasks.
 3. In `ecs-fargate` → **Services → Create**: Fargate, family `web`, name `web-svc`, **2 tasks**, security group `fargate-tasks-sg`, **public IP on**, load balancing to `ecs-alb` → `80:HTTP` → `web-tg`.
 4. Open `http://<alb-dns>/web/`:
 
@@ -98,13 +100,28 @@ ECS's **rolling update** first starts new tasks (up to 200% of the desired count
 
 ### Part G: Clean up or continue
 
-Continuing to Lab 5: keep everything. Stopping here: delete `web-svc`, deregister the `web` revisions, delete the `/web*` rule, `web-tg` and the repository (**Delete** removes its images too), then the Lab 3 resources.
+Continuing to Lab 5: keep everything. Stopping here: delete `web-svc`, deregister the `web` revisions, delete the `/web*` rule, `web-tg` and the repository (**Delete** removes its images too), then the Lab 2 and Lab 3 resources (the ALB, the security groups and the cluster).
 
 ---
 
 ## Solution 2: AWS CLI
 
-Continue from Lab 3 (`$VPC_ID`, `$LISTENER_ARN`, `$ALB_DNS`, `$TASK_SG`, `$SUBNETS_CSV`, `$EXEC_ROLE_ARN`).
+Look up the resources from Lab 2 and Lab 3 by name, and let the ALB reach the tasks:
+
+```bash
+VPC_ID=$(aws ec2 describe-vpcs --filters Name=tag:Name,Values=ecs-vpc --query 'Vpcs[0].VpcId' --output text)
+SUBNETS_CSV=$(aws ec2 describe-subnets --filters Name=vpc-id,Values=$VPC_ID \
+  --query 'Subnets[].SubnetId' --output text | tr '\t' ',')
+TASK_SG=$(aws ec2 describe-security-groups --filters Name=vpc-id,Values=$VPC_ID Name=group-name,Values=fargate-tasks-sg \
+  --query 'SecurityGroups[0].GroupId' --output text)
+ALB_SG=$(aws ec2 describe-security-groups --filters Name=vpc-id,Values=$VPC_ID Name=group-name,Values=ecs-alb-sg \
+  --query 'SecurityGroups[0].GroupId' --output text)
+ALB_ARN=$(aws elbv2 describe-load-balancers --names ecs-alb --query 'LoadBalancers[0].LoadBalancerArn' --output text)
+ALB_DNS=$(aws elbv2 describe-load-balancers --names ecs-alb --query 'LoadBalancers[0].DNSName' --output text)
+LISTENER_ARN=$(aws elbv2 describe-listeners --load-balancer-arn $ALB_ARN --query 'Listeners[0].ListenerArn' --output text)
+EXEC_ROLE_ARN=$(aws iam get-role --role-name ecsTaskExecutionRole --query Role.Arn --output text)
+aws ec2 authorize-security-group-ingress --group-id $TASK_SG --protocol tcp --port 80 --source-group $ALB_SG
+```
 
 ```bash
 export AWS_PAGER="" AWS_REGION=us-east-1
@@ -209,7 +226,7 @@ RULE=$(aws elbv2 describe-rules --listener-arn $LISTENER_ARN --query "Rules[?Pri
 aws elbv2 delete-rule --rule-arn $RULE
 aws elbv2 delete-target-group --target-group-arn $WEB_TG
 aws ecr delete-repository --repository-name web --force     # --force deletes the images too
-# then the Lab 3 resources (see Lab 3 Solution)
+# then the Lab 2 and Lab 3 resources (see their solutions)
 ```
 
 ---

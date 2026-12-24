@@ -66,7 +66,7 @@ In [Lab 1](jb-lab-1.md), `hostPort: 8080` allowed only **one** task per instance
 **Part A: Prepare**
 
 1. Delete the service `whoami-svc` from Lab 1 (or set its desired tasks to 0).
-2. Create a security group **`ecs-alb-sg`** that allows **HTTP 80 from anywhere**.
+2. In **`ecs-vpc`**, create a security group **`ecs-alb-sg`** that allows **HTTP 80 from anywhere**.
 3. In **`ecs-instances-sg`**, add an inbound rule: **TCP 32768–65535 from `ecs-alb-sg`**.
 
 **Part B: Task definitions with dynamic ports**
@@ -77,8 +77,8 @@ In [Lab 1](jb-lab-1.md), `hostPort: 8080` allowed only **one** task per instance
 
 **Part C: Load balancer**
 
-5. Create two target groups, **`admin-tg`** and **`store-tg`**: target type **Instances**, HTTP:80, health check path `/`. **Don't register any targets.** ECS will.
-6. Create an ALB **`ecs-alb`**: internet-facing, all default subnets, security group `ecs-alb-sg`. Set the listener **HTTP:80** with a **default action that returns a fixed 404** with the text `no route`.
+5. Create two target groups, **`admin-tg`** and **`store-tg`**: target type **Instances**, VPC **`ecs-vpc`**, HTTP:80, health check path `/`. **Don't register any targets.** ECS will.
+6. Create an ALB **`ecs-alb`**: internet-facing, VPC **`ecs-vpc`** with its public subnets `ecs-public-1a` and `ecs-public-1b`, security group `ecs-alb-sg`. Set the listener **HTTP:80** with a **default action that returns a fixed 404** with the text `no route`.
 7. Add two listener rules: path **`/admin*`** → `admin-tg`, and path **`/store*`** → `store-tg`.
 
 **Part D: Services**
@@ -93,7 +93,7 @@ In [Lab 1](jb-lab-1.md), `hostPort: 8080` allowed only **one** task per instance
 
 **Part F: Clean up or continue**
 
-12. Continuing to [Lab 3](jb-lab-3.md)? Delete the services, the task definitions' revisions and the cluster `ecs-ec2`, but **keep the ALB `ecs-alb` and `ecs-alb-sg`**. Stopping here? Delete everything, including the ALB, the target groups and both security groups.
+12. Continuing with the next labs? Delete the services, the task definitions' revisions and the cluster `ecs-ec2`, but **keep the ALB `ecs-alb` and `ecs-alb-sg`**: [Lab 3](jb-lab-3.md) doesn't use them, but [Lab 4](jb-lab-4.md) and [Lab 5](jb-lab-5.md) do. Stopping here? Delete everything, including the ALB, the target groups and both security groups.
 
 ### Questions
 

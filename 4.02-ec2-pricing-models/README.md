@@ -1,5 +1,7 @@
 # 4.02 EC2 Pricing Models
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - On-Demand – pay per second/hour, no commitment

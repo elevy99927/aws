@@ -33,7 +33,7 @@ The two front doors of an application on AWS: **Amazon CloudFront** delivers con
 
 ---
 
-[⬅ Previous: 3.09 Amazon Route 53](../3.09-route53/README.md) | [🏠 Home](../README.md) | [Next: 3.11 Project: Simple Website on Lambda ➡](../simple-website-lambda/)
+[⬅ Previous: 3.09 Amazon Route 53](../3.09-route53/README.md) | [🏠 Home](../README.md) | [Next: 3.11 Project: Simple Website on Lambda ➡](../simple-website-lambda/README.md)
 
 ---
 

@@ -6,7 +6,7 @@
 
 **Before you start:** [Part 4](../part-4-lambda-webhook/README.md), working end to end: your fork of `fc-agents-sample`, the two secrets in Parameter Store, the webhook. Below, `you/fc-agents-sample` stands for your fork.
 
-**The roadmap changed.** Part 4 ended with "Part 5: the full system", and its roadmap had five parts. That was wrong: the lab grew to eight parts, and running jobs side by side comes before the AI agents.
+**The roadmap changed.** Parts 1 to 4 were written when the roadmap had five parts and Part 5 was "the full system". The lab grew to eight parts, and running jobs side by side comes before the AI agents.
 
 ## The problem, and the solution
 

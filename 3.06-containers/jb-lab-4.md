@@ -53,11 +53,11 @@ An image is built for a specific CPU architecture. If you build on an **Apple Si
 
 ## 🧪 Lab 4 (Basic): Build, Push and Deploy Your Own Image
 
-> 💰 **Cost:** ECR storage for a 29 MB image is fractions of a cent. The ALB and Fargate tasks from Lab 3 cost about **$0.06/hour**. Up to 2 hours ≈ **$0.12**.
+> 💰 **Cost:** ECR storage for a 29 MB image is fractions of a cent. The ALB from Lab 2 and two Fargate tasks cost about **$0.06/hour**. Up to 2 hours ≈ **$0.12**.
 
 **Goal:** Build a small web image, push it to a **private ECR repository**, run it on **Fargate** behind the ALB, and then roll out a new version.
 
-**Prerequisite:** the cluster `ecs-fargate`, the ALB `ecs-alb` and the security groups from [Lab 3](jb-lab-3.md). You also need **Docker** locally. AWS CloudShell has Docker too.
+**Prerequisite:** the cluster `ecs-fargate` and the security group `fargate-tasks-sg` from [Lab 3](jb-lab-3.md), and the ALB `ecs-alb` with its security group `ecs-alb-sg` from [Lab 2](jb-lab-2.md), all in **`ecs-vpc`**. If you deleted them, create them again: Lab 3 steps 1 and 3, and Lab 2 steps 2 and 6. You also need **Docker** locally. AWS CloudShell has Docker too.
 
 **Files:** [`artifacts/jb-lab-4/`](artifacts/jb-lab-4/)
 
@@ -88,7 +88,7 @@ An image is built for a specific CPU architecture. If you build on an **Apple Si
 **Part D: Run it on Fargate**
 
 7. Create a task definition **`web`** (Fargate, 0.25 vCPU / 0.5 GB, execution role `ecsTaskExecutionRole`), with the image URI `…/web:v1` and container port **80**.
-8. Create a target group **`web-tg`** (target type **IP**, HTTP:80, health check `/`), and add an ALB rule: path **`/web*`** → `web-tg`.
+8. Create a target group **`web-tg`** (target type **IP**, HTTP:80, health check `/`), and add an ALB rule: path **`/web*`** → `web-tg`. In `fargate-tasks-sg`, add an inbound rule: **HTTP 80 from `ecs-alb-sg`**, so the ALB can reach the tasks.
 9. Create a service **`web-svc`** in `ecs-fargate` with **2 tasks**, security group `fargate-tasks-sg`, public IP on, and load balancing to `web-tg`.
 10. Open `http://<alb-dns>/web/`. You should see **version v1**.
 
@@ -104,7 +104,7 @@ An image is built for a specific CPU architecture. If you build on an **Apple Si
 
 **Part G: Clean up or continue**
 
-15. Continuing to [Lab 5](jb-lab-5.md)? Keep everything. Stopping here? Delete the service, the task definitions, the listener rule, the target group and the repository (with its images), plus the Lab 3 resources.
+15. Continuing to [Lab 5](jb-lab-5.md)? Keep everything. Stopping here? Delete the service, the task definitions, the listener rule, the target group and the repository (with its images), plus the Lab 2 and Lab 3 resources (the ALB, the security groups and the cluster).
 
 ### Questions
 

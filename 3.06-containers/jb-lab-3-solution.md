@@ -224,7 +224,7 @@ The service keeps **2** copies of the task running, and replaces any copy that s
 
 ### Part G: Clean up
 
-Keep **`ecs-vpc`** and **`ecsTaskExecutionRole`**: the next labs use them. Delete everything else.
+Keep **`ecs-vpc`** and **`ecsTaskExecutionRole`**: the next labs use them. Delete everything else. Continuing to [Lab 4](jb-lab-4.md)? Stop after step 44: Lab 4 uses the cluster `ecs-fargate` and `fargate-tasks-sg`.
 
 44. In the service, choose **Delete service**.
 
@@ -481,7 +481,7 @@ until [ "$(aws ec2 describe-network-interfaces --filters Name=group-id,Values=$T
 aws ec2 delete-security-group --group-id $TASK_SG
 ```
 
-Keep `ecs-vpc` and `ecsTaskExecutionRole` for the next labs.
+Keep `ecs-vpc` and `ecsTaskExecutionRole` for the next labs. If you continue to Lab 4, delete only the service, and keep the cluster and `fargate-tasks-sg`.
 
 ---
 

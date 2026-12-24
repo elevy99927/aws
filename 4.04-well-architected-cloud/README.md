@@ -1,5 +1,7 @@
 # 4.04 Architecting in the Cloud
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - AWS Well-Architected Framework – the 6 pillars:

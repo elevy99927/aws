@@ -1,5 +1,7 @@
 # 4.01 Network & Application Protection, Compliance
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - Network security layers recap (VPC basics, Security Groups and Network ACLs are covered in [2.04](../2.04-vpc-and-networking/README.md))

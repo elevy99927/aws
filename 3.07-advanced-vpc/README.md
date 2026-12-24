@@ -1,5 +1,7 @@
 # 3.07 Advanced VPC
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - Designing across Availability Zones – multi-AZ subnets for high availability

@@ -1,5 +1,7 @@
 # 4.05 Support Plans & Course Review
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - AWS Support plans: Basic, Developer, Business, Enterprise On-Ramp, Enterprise

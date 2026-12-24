@@ -1,6 +1,6 @@
 # Part 4: Lambda and the webhook
 
-*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 4 of 5. Hands-on: a pull request runs the Part 3 job on its own. GitHub calls a webhook, a Lambda function checks that the call really came from GitHub and hands the job to the host through Systems Manager, and the host scans that exact commit in a fresh microVM, puts the results in S3, and posts a status on the pull request.
+*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 4 of 8. Hands-on: a pull request runs the Part 3 job on its own. GitHub calls a webhook, a Lambda function checks that the call really came from GitHub and hands the job to the host through Systems Manager, and the host scans that exact commit in a fresh microVM, puts the results in S3, and posts a status on the pull request.
 
 <!-- video: add the embed when Part 4 is uploaded -->
 <!-- TODO: the Console screenshots of the walkthrough come from the next run (placeholders below). The diagram is still to draw. -->
@@ -852,7 +852,7 @@ Then the host (`terraform destroy` in Part 3's or Part 4's folder), and in GitHu
 
 ---
 
-**Next:** Part 5: the full system, Terraform for everything, an AI reviewer with a short-lived token, and a Matrix room per pull request. The full plan: [chapters-plan.md](../chapters-plan.md).
+**Next:** [Part 5: two microVMs in parallel](../part-5-parallel-microvms/README.md). The full system in Terraform, the AI reviewers and the chat rooms come in Parts 6 to 8. The first plan, from when the lab had five parts: [chapters-plan.md](../chapters-plan.md).
 
 ---
 

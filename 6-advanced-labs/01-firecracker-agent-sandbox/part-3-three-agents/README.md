@@ -1,6 +1,6 @@
 # Part 3: Three agents, one job
 
-*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 3 of 5. Hands-on: the base image from Part 2 gets a job. A script on the host takes a git URL, boots a fresh copy of the image, clones the repository inside it, runs three scanners as containers, copies their JSON results out, and destroys the VM. No AI yet, on purpose: an *agent* here is a container with one job and a fixed **contract**, and in Part 5 an LLM gets the same contract.
+*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 3 of 8. Hands-on: the base image from Part 2 gets a job. A script on the host takes a git URL, boots a fresh copy of the image, clones the repository inside it, runs three scanners as containers, copies their JSON results out, and destroys the VM. No AI yet, on purpose: an *agent* here is a container with one job and a fixed **contract**, and in Part 5 an LLM gets the same contract.
 
 <!-- video: add the embed when Part 3 is uploaded -->
 
@@ -78,7 +78,7 @@ A DevOps example. Three agents: a **planner** writes the work plan (its contract
 
 ### A2. Our contract
 
-Start with the contract, because it is the part that stays stable while everything else changes. Our agents are scanners today and an AI reviewer in Part 5, and the six parts look like this:
+Start with the contract, because it is the part that stays stable while everything else changes. Our agents are scanners today and an AI reviewer in Part 7, and the six parts look like this:
 
 | Part | In this lab |
 |---|---|
@@ -97,7 +97,7 @@ In short:
 | **An agent owes** | one file, `/results/<agent>.json`, and an exit code: **0** nothing found, **1** findings, **anything else** the agent failed |
 | **The host** | reads the files and the exit codes. It never runs anything from the repository |
 
-That's the whole interface. When the AI reviewer arrives in Part 5, it gets the same inputs and owes the same kind of file.
+That's the whole interface. When the AI reviewer arrives in Part 7, it gets the same inputs and owes the same kind of file.
 
 ---
 

@@ -1,6 +1,6 @@
 # Part 2: An Ubuntu microVM
 
-*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 2 of 5. Hands-on: an Ubuntu 24.04 guest boots in Firecracker on the host from the Firecracker lab, with SSH in, the internet out, and Docker running inside. The disk is saved as the **base image** that every job in Part 3 starts from. Step by step, or with Terraform.
+*Firecracker Lab: Run AI Agents in Isolated MicroVMs*, Part 2 of 8. Hands-on: an Ubuntu 24.04 guest boots in Firecracker on the host from the Firecracker lab, with SSH in, the internet out, and Docker running inside. The disk is saved as the **base image** that every job in Part 3 starts from. Step by step, or with Terraform.
 
 <!-- video: add the embed when Part 2 is uploaded -->
 

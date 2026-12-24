@@ -35,28 +35,28 @@ Do every lab in your own AWS account. The examples use **`us-east-1`**, S3 bucke
 | 1 – Cloud Concepts | 1.01 | [What is Cloud Computing?](1-cloud-concepts/1.01-what-is-cloud-computing/README.md) |
 |  | 1.02 | [Cloud Models](1-cloud-concepts/1.02-cloud-models/README.md) |
 |  | 1.03 | [Shared Responsibility Model](1-cloud-concepts/1.03-shared-responsibility-model/README.md) |
-| 2 – Foundations: Identity & Network | 2.01 | [AWS Global Infrastructure](2.01-global-infrastructure/README.md) |
+| 2 – Foundations: Identity & Network | 2.01 | [AWS Global Infrastructure](2.01-global-infrastructure/README.md) *(coming soon)* |
 |  | 2.02 | [Identity and Access Management (AWS IAM)](2.02-iam/README.md) |
-|  | 2.03 | [Secrets Management](2.03-secrets-management/README.md) |
+|  | 2.03 | [Secrets Management](2.03-secrets-management/README.md) *(coming soon)* |
 |  | 2.04 | [VPC and Networking](2.04-vpc-and-networking/README.md) |
 | 3A – Services: Build a System | 3.01 | [Compute: Amazon EC2](3.01-ec2/README.md) |
-|  | 3.02 | [Storage: EBS & EFS](3.02-storage/README.md) |
+|  | 3.02 | [Storage: EBS & EFS](3.02-storage/README.md) *(coming soon)* |
 |  | 3.03 | [Amazon S3](3.03-s3/README.md) |
-|  | 3.04 | [Monitoring & Auditing](3.04-monitoring/README.md) |
+|  | 3.04 | [Monitoring & Auditing](3.04-monitoring/README.md) *(coming soon)* |
 |  | 3.05 | [Serverless: AWS Lambda](3.05-lambda/README.md) |
 |  | 3.06 | [Containers: ECR, ECS & Fargate](3.06-containers/README.md) |
-| 3B – Services: Production | 3.07 | [Advanced VPC](3.07-advanced-vpc/README.md) |
+| 3B – Services: Production | 3.07 | [Advanced VPC](3.07-advanced-vpc/README.md) *(coming soon)* |
 |  | 3.08 | [Load Balancing & Auto Scaling](3.08-load-balancing-auto-scaling/README.md) |
 |  | 3.09 | [Amazon Route 53](3.09-route53/README.md) |
 |  | 3.10 | [CloudFront & API Gateway](3.10-cloudfront-api-gateway/README.md) *(coming soon)* |
-|  | 3.11 | [Project: Simple Website on Lambda](simple-website-lambda/) |
+|  | 3.11 | [Project: Simple Website on Lambda](simple-website-lambda/README.md) *(coming soon)* |
 |  | 3.12 | [DevOps & Microservices](3.12-microservices/README.md) *(coming soon)* |
 |  | 3.13 | [Databases](3.13-databases/README.md) |
-| 4 – Security, Cost & Architecture | 4.01 | [Network & Application Protection, Compliance](4.01-network-application-protection-compliance/README.md) |
-|  | 4.02 | [EC2 Pricing Models](4.02-ec2-pricing-models/README.md) |
-|  | 4.03 | [Account & Cost Management](4.03-accounts-and-cost-management/README.md) |
-|  | 4.04 | [Architecting in the Cloud](4.04-well-architected-cloud/README.md) |
-|  | 4.05 | [Support Plans & Course Review](4.05-support-plans-and-review/README.md) |
+| 4 – Security, Cost & Architecture | 4.01 | [Network & Application Protection, Compliance](4.01-network-application-protection-compliance/README.md) *(coming soon)* |
+|  | 4.02 | [EC2 Pricing Models](4.02-ec2-pricing-models/README.md) *(coming soon)* |
+|  | 4.03 | [Account & Cost Management](4.03-accounts-and-cost-management/README.md) *(coming soon)* |
+|  | 4.04 | [Architecting in the Cloud](4.04-well-architected-cloud/README.md) *(coming soon)* |
+|  | 4.05 | [Support Plans & Course Review](4.05-support-plans-and-review/README.md) *(coming soon)* |
 | 5 – Terraform | 5.01 | [Install Terraform](5-terraform/5.01-install-terraform/README.md) |
 |  | 5.02 | [Terraform Basic Commands](5-terraform/5.02-terraform-basic-commands/README.md) |
 | Floci | 1 | [Floci: AWS on Your Computer](floci/README.md) |

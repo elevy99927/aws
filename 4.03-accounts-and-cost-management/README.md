@@ -1,5 +1,7 @@
 # 4.03 Account & Cost Management
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - AWS Organizations – multi-account management, Organizational Units (OUs)

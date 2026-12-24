@@ -24,7 +24,7 @@ A shell variable named `TF_VAR_<name>` gives a value to the Terraform variable `
 
 ---
 
-[⬅ Previous: 5.01 Install Terraform](../5.01-install-terraform/README.md) | [🏠 Home](../../README.md)
+[⬅ Previous: 5.01 Install Terraform](../5.01-install-terraform/README.md) | [🏠 Home](../../README.md) | [Next: Floci: AWS on Your Computer ➡](../../floci/README.md)
 
 ---
 ## Contact

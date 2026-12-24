@@ -1,5 +1,7 @@
 # 3.02 Storage: EBS & EFS
 
+> **Coming soon.** This chapter is planned. The topics below are its outline.
+
 ## Topics
 
 - Storage types: block vs. file vs. object

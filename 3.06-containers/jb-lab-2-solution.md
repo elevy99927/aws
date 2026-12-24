@@ -3,6 +3,8 @@
 [⬅ Lab 2](jb-lab-2.md) | [⬅ Back to 3.06 Containers](README.md) | [Lab 3 ➡](jb-lab-3.md)
 
 > Tested in `us-east-1` on the `ecs-ec2` cluster from Lab 1 (2 × t3.small).
+>
+> That run had the ALB in the default VPC. The steps now put the ALB, its security group and the target groups in `ecs-vpc`, with the Lab 1 instances, and haven't been re-run on AWS yet.
 
 **Jump to:** [Solution 1: Console](#solution-1-console-ui) · [Solution 2: AWS CLI](#solution-2-aws-cli) · [Answers](#answers) · [Solution 3: Terraform](#solution-3-terraform)
 
@@ -13,7 +15,7 @@
 ### Part A: Prepare
 
 1. **ECS → ecs-ec2 → Services → whoami-svc → Delete service** (or update it to 0 tasks).
-2. **EC2 → Security groups → Create**: `ecs-alb-sg`, inbound **HTTP 80** from **Anywhere-IPv4**.
+2. **EC2 → Security groups → Create**: `ecs-alb-sg`, VPC **`ecs-vpc`**, inbound **HTTP 80** from **Anywhere-IPv4**.
 3. Open `ecs-instances-sg` → **Edit inbound rules → Add rule**: **Custom TCP**, port range **32768-65535**, source **`ecs-alb-sg`** (start typing `sg-` and pick the group).
 
 ### Part B: Task definitions with dynamic ports
@@ -26,8 +28,8 @@ Create `admin`, then `store` (or create one and use **Create new revision → JS
 
 ### Part C: Load balancer
 
-1. **EC2 → Target groups → Create**: *Instances*, name `admin-tg`, HTTP:80, the default VPC, health check path `/`. On *Register targets*, **don't select anything** and choose **Create**. Repeat for `store-tg`.
-2. **EC2 → Load balancers → Create → Application Load Balancer**: name `ecs-alb`, internet-facing, **all** default subnets, security group `ecs-alb-sg`. Set the listener **HTTP:80** with default action **Return fixed response: 404, text/plain, `no route`**.
+1. **EC2 → Target groups → Create**: *Instances*, name `admin-tg`, HTTP:80, the VPC **`ecs-vpc`**, health check path `/`. On *Register targets*, **don't select anything** and choose **Create**. Repeat for `store-tg`.
+2. **EC2 → Load balancers → Create → Application Load Balancer**: name `ecs-alb`, internet-facing, VPC **`ecs-vpc`** with both of its subnets (`ecs-public-1a` and `ecs-public-1b`), security group `ecs-alb-sg`. Set the listener **HTTP:80** with default action **Return fixed response: 404, text/plain, `no route`**.
 3. Open the ALB → **Listeners → HTTP:80 → Add rule**:
    - Priority **10**: condition **Path** `/admin*` → forward to `admin-tg`
    - Priority **20**: condition **Path** `/store*` → forward to `store-tg`
@@ -92,7 +94,7 @@ Each instance now runs **3 tasks** (2 admin + 1 store). With 0.5 GB per task, th
 
 ### Part F: Clean up or continue
 
-Continuing to Lab 3? Delete the services `admin-svc` and `store-svc`, the cluster `ecs-ec2`, the listener rules, the target groups `admin-tg` and `store-tg`, and `ecs-instances-sg`, but **keep `ecs-alb`** (with its listener) and **`ecs-alb-sg`**. Otherwise delete those too.
+Continuing with the next labs? Delete the services `admin-svc` and `store-svc`, the cluster `ecs-ec2`, the listener rules, the target groups `admin-tg` and `store-tg`, and `ecs-instances-sg`, but **keep `ecs-alb`** (with its listener) and **`ecs-alb-sg`** for Lab 4. Otherwise delete those too.
 
 ---
 
@@ -136,7 +138,7 @@ ADMIN_TG=$(aws elbv2 create-target-group --name admin-tg --protocol HTTP --port 
   --target-type instance --health-check-path / --query 'TargetGroups[0].TargetGroupArn' --output text)
 STORE_TG=$(aws elbv2 create-target-group --name store-tg --protocol HTTP --port 80 --vpc-id $VPC_ID \
   --target-type instance --health-check-path / --query 'TargetGroups[0].TargetGroupArn' --output text)
-SUBNETS=$(aws ec2 describe-subnets --filters Name=default-for-az,Values=true --query 'Subnets[].SubnetId' --output text)
+SUBNETS=$(aws ec2 describe-subnets --filters Name=vpc-id,Values=$VPC_ID --query 'Subnets[].SubnetId' --output text)
 ALB_ARN=$(aws elbv2 create-load-balancer --name ecs-alb --type application --scheme internet-facing \
   --subnets $SUBNETS --security-groups $ALB_SG --query 'LoadBalancers[0].LoadBalancerArn' --output text)
 LISTENER_ARN=$(aws elbv2 create-listener --load-balancer-arn $ALB_ARN --protocol HTTP --port 80 \
@@ -162,7 +164,7 @@ aws elbv2 describe-target-health --target-group-arn $ADMIN_TG \
   --query 'TargetHealthDescriptions[].[Target.Id,Target.Port,TargetHealth.State]' --output text
 ```
 
-**Part F: clean up the EC2 part and keep the ALB for Lab 3:**
+**Part F: clean up the EC2 part and keep the ALB for Lab 4:**
 
 ```bash
 for S in admin-svc store-svc; do aws ecs delete-service --cluster ecs-ec2 --service $S --force; done
