@@ -16,7 +16,7 @@
 
 ---
 
-[⬅ Previous: 3.06 Containers: ECR, ECS & Fargate](../3.06-containers/README.md) | [🏠 Home](../README.md) | [Next: 3.08 Load Balancing & Auto Scaling ➡](../3.08-load-balancing-auto-scaling/README.md)
+[⬅ Previous: 3.13 Databases](../3.13-databases/README.md) | [🏠 Home](../README.md) | [Next: 3.10 CloudFront & API Gateway ➡](../3.10-cloudfront-api-gateway/README.md)
 
 ---
 ## Contact

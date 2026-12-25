@@ -51,7 +51,7 @@ Each lab has a solution in three ways: **Console (UI)**, **AWS CLI** and **Terra
 
 ---
 
-[⬅ Previous: 3.05 Serverless: AWS Lambda](../3.05-lambda/README.md) | [🏠 Home](../README.md) | [Next: 3.07 Advanced VPC ➡](../3.07-advanced-vpc/README.md)
+[⬅ Previous: 3.09 Amazon Route 53](../3.09-route53/README.md) | [🏠 Home](../README.md) | [Next: 3.13 Databases ➡](../3.13-databases/README.md)
 
 ---
 ## Contact

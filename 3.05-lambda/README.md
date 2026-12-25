@@ -264,7 +264,7 @@ Lab 2 has its own page: **[LAB2.md](LAB2.md)**
 
 ---
 
-[⬅ Previous: 3.04 Monitoring & Auditing](../3.04-monitoring/README.md) | [🏠 Home](../README.md) | [Next: 3.06 Containers: ECR, ECS & Fargate ➡](../3.06-containers/README.md)
+[⬅ Previous: 3.04 Monitoring & Auditing](../3.04-monitoring/README.md) | [🏠 Home](../README.md) | [Next: 3.08 Load Balancing & Auto Scaling ➡](../3.08-load-balancing-auto-scaling/README.md)
 
 ---
 

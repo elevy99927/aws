@@ -9,6 +9,8 @@
 | 3 | **EC2 or Containers? From Virtual Machines to Firecracker MicroVMs** (theory) – VMs, containers and microVMs, KVM, Firecracker's architecture, VirtIO, the boot, and how AWS Lambda uses it | [Read](EC2-or-Containers.md) · [▶ Video](https://youtu.be/fPMxxSC3wiM) |
 | 4 | **Firecracker Lab: Run Your Own MicroVM** – nested virtualization on `m7i-flex.large`, Firecracker v1.17.0, a guest kernel and a BusyBox rootfs, the API, an HTTP app, pause/resume and a snapshot | [Walkthrough](firecracker-lab-walkthrough.md) · [▶ Video](https://youtu.be/65BVRBkMyGU) |
 
+Rows 3 and 4 belong to the optional [Advanced Track](../README.md#advanced-track). On a first pass through the course, do Labs 1 and 2 and continue to the next chapter.
+
 Before you start: the network from [2.04 VPC and Networking – Lab 1](../2.04-vpc-and-networking/lab-1.md) (`ecs-vpc`), or a default VPC.
 
 ![lab-ec2 (t3.micro, Amazon Linux 2023) in ecs-public-1a of ecs-vpc, inside the security group lab-ec2-sg, with an 8 GiB gp3 root volume and a Docker container on port 80](images/ec2-labs.jpg)
@@ -29,7 +31,7 @@ Before you start: the network from [2.04 VPC and Networking – Lab 1](../2.04-v
 
 ---
 
-[⬅ Previous: 2.04 VPC and Networking](../2.04-vpc-and-networking/README.md) | [🏠 Home](../README.md) | [Next: 3.02 Storage: EBS & EFS ➡](../3.02-storage/README.md)
+[⬅ Previous: 5.01 Install Terraform](../5-terraform/5.01-install-terraform/README.md) | [🏠 Home](../README.md) | [Next: 3.02 Storage: EBS & EFS ➡](../3.02-storage/README.md)
 
 ---
 ## Contact

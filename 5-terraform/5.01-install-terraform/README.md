@@ -4,7 +4,7 @@
 
 [![Video: Terraform – Install Terraform on macOS, Windows and Linux](https://img.youtube.com/vi/Dd8pARzyJqE/maxresdefault.jpg)](https://youtu.be/Dd8pARzyJqE)
 
-Terraform describes your infrastructure as code: you write the AWS resources you want in `.tf` files, and Terraform creates, changes and deletes them for you. This chapter installs it. The next chapters use it to build AWS resources.
+Terraform describes your infrastructure as code: you write the AWS resources you want in `.tf` files, and Terraform creates, changes and deletes them for you. This chapter installs it. Several chapters (2.04 before this one, and 3.03, 3.05, 3.06 and 3.08 after it) include a Terraform version of their lab next to the Console steps, and with Terraform installed you can run that code. The Terraform language and its commands are taught in [5.02 Terraform Basic Commands](../5.02-terraform-basic-commands/README.md), at the end of the course.
 
 The commands below come from HashiCorp's official page, [Install Terraform](https://developer.hashicorp.com/terraform/install). Check it for other systems and for the latest version (1.17.0 at the time of writing).
 
@@ -65,7 +65,7 @@ The version and platform depend on your computer (`linux_amd64`, `windows_amd64`
 
 ---
 
-[⬅ Previous: 4.05 Support Plans & Course Review](../../4.05-support-plans-and-review/README.md) | [🏠 Home](../../README.md) | [Next: 5.02 Terraform Basic Commands ➡](../5.02-terraform-basic-commands/README.md)
+[⬅ Previous: 2.04 VPC and Networking](../../2.04-vpc-and-networking/README.md) | [🏠 Home](../../README.md) | [Next: 3.01 Compute: Amazon EC2 ➡](../../3.01-ec2/README.md)
 
 ---
 ## Contact

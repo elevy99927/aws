@@ -283,7 +283,7 @@ docker run -d --restart always --name echo -p 80:5678 \
 
 ---
 
-[⬅ Previous: 3.07 Advanced VPC](../3.07-advanced-vpc/README.md) | [🏠 Home](../README.md) | [Next: 3.09 Amazon Route 53 ➡](../3.09-route53/README.md)
+[⬅ Previous: 3.05 Serverless: AWS Lambda](../3.05-lambda/README.md) | [🏠 Home](../README.md) | [Next: 3.09 Amazon Route 53 ➡](../3.09-route53/README.md)
 
 ---
 

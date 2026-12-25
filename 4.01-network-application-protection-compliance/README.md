@@ -17,7 +17,7 @@
 
 ---
 
-[⬅ Previous: 3.13 Databases](../3.13-databases/README.md) | [🏠 Home](../README.md) | [Next: 4.02 EC2 Pricing Models ➡](../4.02-ec2-pricing-models/README.md)
+[⬅ Previous: 3.12 DevOps & Microservices](../3.12-microservices/README.md) | [🏠 Home](../README.md) | [Next: 4.02 EC2 Pricing Models ➡](../4.02-ec2-pricing-models/README.md)
 
 ---
 ## Contact

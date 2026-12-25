@@ -136,7 +136,7 @@ Solutions for Labs 2–4: **[SOLUTION.md](SOLUTION.md)**
 
 ---
 
-[⬅ Previous: 2.03 Secrets Management](../2.03-secrets-management/README.md) | [🏠 Home](../README.md) | [Next: 3.01 Compute: Amazon EC2 ➡](../3.01-ec2/README.md)
+[⬅ Previous: 2.03 Secrets Management](../2.03-secrets-management/README.md) | [🏠 Home](../README.md) | [Next: 5.01 Install Terraform ➡](../5-terraform/5.01-install-terraform/README.md)
 
 ---
 

@@ -19,7 +19,7 @@
 
 ---
 
-[⬅ Previous: 3.12 DevOps & Microservices](../3.12-microservices/README.md) | [🏠 Home](../README.md) | [Next: 4.01 Network & Application Protection, Compliance ➡](../4.01-network-application-protection-compliance/README.md)
+[⬅ Previous: 3.06 Containers: ECR, ECS & Fargate](../3.06-containers/README.md) | [🏠 Home](../README.md) | [Next: 3.07 Advanced VPC ➡](../3.07-advanced-vpc/README.md)
 
 ---
 ## Contact

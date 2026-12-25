@@ -2,7 +2,7 @@
 
 > **Coming soon.** The lesson page for this project is planned. For now the folders below hold the code only.
 
-A small website that runs on AWS Lambda and is built with Terraform, in four stages. Terraform is taught in [Module 5](../5-terraform/5.01-install-terraform/README.md).
+A small website that runs on AWS Lambda and is built with Terraform, in four stages. Terraform is installed in [5.01](../5-terraform/5.01-install-terraform/README.md) and taught in [5.02](../5-terraform/5.02-terraform-basic-commands/README.md).
 
 | Stage | What it adds |
 |-------|--------------|

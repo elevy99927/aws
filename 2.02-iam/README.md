@@ -274,7 +274,7 @@ Grant **only** the permissions needed to perform a task, and nothing more.
 ## 🧪 LAB 2 (Advanced): Least Privilege with the AWS CLI
 
 > ### Note!
-> **Before you start:** this lab uses **Amazon S3** (buckets, objects, bucket vs. object ARNs). If you haven't worked with S3 yet, first complete **[3.03 Amazon S3](../3.03-s3/README.md)**, at least the background, the permissions section and Lab 1. Then come back here and do this lab.
+> **Do this lab after 3.03.** It uses **Amazon S3** (buckets, objects, bucket vs. object ARNs). On a first pass through the course, skip it and continue to 2.03. **[3.03 Amazon S3](../3.03-s3/README.md)** sends you back here after its background, its permissions section and Lab 1.
 
 ---
 

@@ -290,6 +290,10 @@ Step-by-step solutions:
 - **[Lab 1 Solution](SOLUTION-LAB1.md)**: create a bucket, versioning, and limiting access by VPC and TLS
 - **[Lab 2 Solution](SOLUTION-LAB2.md)**: static website, cleanup, and Terraform
 
+## Next: IAM Lab 2
+
+You now know buckets, objects and their ARNs. Before the next chapter, go back and do **[2.02 IAM – Lab 2 (Advanced): Least Privilege with the AWS CLI](../2.02-iam/README.md#-lab-2-advanced-least-privilege-with-the-aws-cli)**, which was waiting for this chapter.
+
 ---
 
 [⬅ Previous: 3.02 Storage: EBS & EFS](../3.02-storage/README.md) | [🏠 Home](../README.md) | [Next: 3.04 Monitoring & Auditing ➡](../3.04-monitoring/README.md)
